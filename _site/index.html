@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#684326">
+  <meta name="description" content="WOODLASERCUT — управление заказами, клиентами и материалами мастерской.">
+  <meta name="api-base-url" content="https://cghbiymxcdvfrpuffmvr.supabase.co/functions/v1/crm-api">
+  <meta name="supabase-publishable-key" content="sb_publishable_M4nlyOfbTjg5wP9WZa8c3Q_OYiFaiDt">
+  <title>WOODLASERCUT — мастерская под контролем</title>
+  <link rel="icon" href="assets/logo-square.png" type="image/png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css?v=21">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="На главную">
+        <span class="brand-mark"><img src="assets/logo-square.png" alt=""></span>
+        <span class="brand-copy"><strong>wood<span>laser</span>cut</strong><small>МАСТЕРСКАЯ</small></span>
+      </a>
+      <div class="workspace-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-link" data-view="store"><span class="nav-icon">✿</span>Магазин</button>
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Обзор</button>
+        <button class="nav-link" data-view="orders"><span class="nav-icon">▤</span>Заказы<span class="nav-count" id="navOrderCount">0</span></button>
+        <button class="nav-link" data-view="clients"><span class="nav-icon">♙</span>Клиенты</button>
+        <button class="nav-link whatsapp-nav" data-view="whatsapp"><span class="nav-icon">◉</span>Связаться с покупателем по WhatsApp</button>
+        <button class="nav-link" data-view="inventory"><span class="nav-icon">▦</span>Материалы</button>
+        <button class="nav-link" data-view="editor"><span class="nav-icon">✎</span>Редактор сайта</button>
+        <button class="nav-link" data-view="requests"><span class="nav-icon">⌑</span>Заявки</button>
+        <button class="nav-link" data-view="reports"><span class="nav-icon">◒</span>Отчёты</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-card"><span class="online-dot"></span><span><strong id="connectionLabel">Локальный режим</strong><small>Данные хранятся на устройстве</small></span></div>
+        <button class="nav-link" data-view="about"><span class="nav-icon">ⓘ</span>О приложении</button>
+        <button class="nav-link" id="themeButton"><span class="nav-icon">◐</span>Сменить тему</button>
+        <div class="profile"><div class="avatar">W</div><span><strong>WOODLASERCUT</strong><small>Владелец мастерской</small></span><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuButton" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumb"><span>Мастерская</span><b>/</b><strong id="pageName">Обзор</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <label class="language-picker"><span class="sr-only">Язык интерфейса</span><select id="languageSelect" aria-label="Язык интерфейса"><option value="kk">ҚАЗ</option><option value="ru">РУС</option><option value="en">ENG</option></select></label>
+          <button class="icon-button" id="installButton" hidden title="Установить приложение">⬇</button>
+          <button class="button button-quiet" id="accountButton" type="button">Войти / регистрация</button>
+          <button class="button button-primary top-add" data-open-order hidden>＋ <span>Новый заказ</span></button>
+        </div>
+      </header>
+      <div class="page-content" id="pageContent"></div>
+      <footer class="footer">WOODLASERCUT <span>·</span> Твоя мастерская, твои правила.</footer>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Нижнее меню">
+    <button class="mobile-bottom-item active" type="button" data-mobile-view="store">
+      <span class="mobile-bottom-icon">⌂</span><span>Магазин</span>
+    </button>
+    <button class="mobile-bottom-item" type="button" data-mobile-view="gallery">
+      <span class="mobile-bottom-icon">▧</span><span>Галерея работ</span>
+    </button>
+    <button class="mobile-bottom-item" type="button" data-mobile-action="cart">
+      <span class="mobile-bottom-icon">▤</span><span class="mobile-cart-count" id="mobileCartCount" hidden>0</span><span>Корзина</span>
+    </button>
+    <button class="mobile-bottom-item" type="button" data-mobile-action="profile">
+      <span class="mobile-bottom-icon">♙</span><span>Профиль</span>
+    </button>
+  </nav>
+
+  <dialog class="order-dialog" id="orderDialog">
+    <form id="orderForm" class="dialog-form">
+      <div class="dialog-heading"><div><span class="eyebrow">НОВАЯ РАБОТА</span><h2>Создать заказ</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Закрыть">×</button></div>
+      <div class="form-grid">
+        <label>Имя клиента<input name="customer" required maxlength="80" placeholder="Например, Алина"></label>
+        <label>Телефон<input name="phone" type="tel" maxlength="32" placeholder="+7 700 000 00 00"></label>
+        <label>Изделие<input name="product" required maxlength="100" placeholder="Именная табличка"></label>
+        <label>Материал<select name="category"><option>Фанера</option><option>Акрил</option><option>Оргстекло</option><option>Фетр</option><option>Пластик</option><option>Бумага</option><option>Другое</option></select></label>
+        <label>Стоимость, ₸<input name="price" type="number" min="0" step="1" required placeholder="8500"></label>
+        <label>Статус<select name="status"><option value="Новый">Новый</option><option value="В работе">В работе</option><option value="Готов">Готов</option></select></label>
+        <label class="form-wide">Примечание<textarea name="note" rows="3" maxlength="500" placeholder="Цвет, размер, пожелания к макету…"></textarea></label>
+        <label class="form-wide">Фото изделия<input name="photo" type="file" accept="image/*"></label>
+        <label class="check-label form-wide"><input name="paid" type="checkbox"> Заказ уже оплачен</label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close-dialog>Отмена</button><button class="button button-primary" type="submit">Сохранить заказ <span>→</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="order-dialog" id="checkoutDialog">
+    <form id="checkoutForm" class="dialog-form">
+      <div class="dialog-heading"><div><span class="eyebrow">ЗАКАЗ ИЗ МАГАЗИНА</span><h2>Куда доставить радость?</h2></div><button type="button" class="icon-button" data-close-checkout aria-label="Закрыть">×</button></div>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <div class="form-grid">
+        <label>Имя<input name="customer" required maxlength="80" placeholder="Как к тебе обращаться?"></label>
+        <label>Телефон<input name="phone" type="tel" required maxlength="32" placeholder="+7 700 000 00 00"></label>
+        <label class="form-wide">Пожелания к заказу<textarea name="note" rows="3" maxlength="500" placeholder="Цвет, надпись или пожелания…"></textarea></label>
+      </div>
+      <p class="checkout-note">Мастер свяжется с тобой, чтобы подтвердить детали и оплату.</p>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close-checkout>Вернуться в магазин</button><button class="button button-primary" type="submit">Оформить заказ <span>→</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="order-dialog" id="authDialog">
+    <div class="dialog-form">
+      <div class="dialog-heading"><div><span class="eyebrow">WOODLASERCUT</span><h2 id="authDialogTitle">Регистрация покупателя</h2></div><button type="button" class="icon-button" data-close-auth aria-label="Закрыть">×</button></div>
+      <section id="customerAuthPanel">
+        <form id="customerRequestForm" class="dialog-form auth-form">
+          <label>Номер WhatsApp<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="+7 700 123 45 67"></label>
+          <label>Действие<select name="action"><option value="register">Регистрация</option><option value="login">Вход в аккаунт</option></select></label>
+          <p class="auth-help">Запрос поступит продавцу в WhatsApp. После подтверждения код придёт на этот номер.</p>
+          <button class="button button-primary" type="submit">Отправить запрос</button>
+        </form>
+        <form id="customerVerifyForm" class="dialog-form auth-form" hidden>
+          <input name="requestId" type="hidden">
+          <p id="customerRequestStatus" class="auth-help"></p>
+          <label>Код из WhatsApp<input name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4}" minlength="4" maxlength="4" required placeholder="0000"></label>
+          <button class="button button-primary" type="submit">Подтвердить код</button>
+        </form>
+        <div id="customerProfile" class="auth-help" hidden></div>
+      </section>
+      <section id="sellerAuthPanel" hidden>
+        <form id="sellerLoginForm" class="dialog-form auth-form">
+          <input name="phone" type="hidden">
+          <label>Пароль продавца<input name="password" type="password" autocomplete="current-password" required minlength="12"></label>
+          <button class="button button-primary" type="submit">Войти в кабинет продавца</button>
+          <button class="button button-quiet" type="button" data-auth-back>Назад</button>
+        </form>
+      </section>
+      <section id="authAccountPanel" class="auth-account" hidden>
+        <p id="authAccountStatus" class="auth-help"></p>
+        <button class="button button-quiet" id="authLogoutButton" type="button">Выйти из аккаунта</button>
+      </section>
+      <div class="auth-footer"><span>Покупатель подтверждает номер одноразовым кодом в WhatsApp. Продавец входит по номеру телефона и паролю.</span><button type="button" class="text-button" data-close-auth>Закрыть</button></div>
+    </div>
+  </dialog>
+  <dialog class="order-dialog" id="productDialog">
+    <form id="productForm" class="dialog-form">
+      <div class="dialog-heading"><div><span class="eyebrow">КАТАЛОГ</span><h2 id="productDialogTitle">Новое изделие</h2></div><button type="button" class="icon-button" data-close-editor-dialog aria-label="Закрыть">×</button></div>
+      <input id="productId" name="productId" type="hidden">
+      <div class="form-grid">
+        <label>Название<input name="name" required maxlength="100" placeholder="Например, деревянная шкатулка"></label>
+        <label>Категория витрины<select name="storeCategory" required></select></label>
+        <label>Материал<input name="category" required maxlength="60" placeholder="Например, фанера 3 мм"></label>
+        <label>Цена, ₸<input name="price" type="number" min="0" step="1" required placeholder="5000"></label>
+        <label>Метка на карточке<input name="tag" maxlength="60" placeholder="Новинка мастерской"></label>
+        <label class="form-wide">Описание<textarea name="description" rows="3" maxlength="240" placeholder="Расскажи о материале, размере и особенностях изделия"></textarea></label>
+        <label class="form-wide">Фотография изделия<input name="image" type="file" accept="image/*"><img class="editor-image-preview" id="productImagePreview" alt="Предпросмотр товара" hidden></label>
+        <label class="check-label form-wide"><input id="productVisible" name="visible" type="checkbox" checked> Показывать товар в магазине</label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close-editor-dialog>Отмена</button><button class="button button-primary" type="submit">Сохранить товар <span>→</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="order-dialog" id="reviewDialog">
+    <form id="reviewForm" class="dialog-form">
+      <div class="dialog-heading"><div><span class="eyebrow">ОТЗЫВ ПОКУПАТЕЛЯ</span><h2 id="reviewDialogTitle">Добавить отзыв</h2></div><button type="button" class="icon-button" data-close-editor-dialog aria-label="Закрыть">×</button></div>
+      <input id="reviewId" name="reviewId" type="hidden">
+      <div class="form-grid">
+        <label class="form-wide">Имя покупателя<input name="customer" required maxlength="80" placeholder="Например, Алина"></label>
+        <label class="form-wide">Отзыв<textarea name="text" required rows="4" maxlength="500" placeholder="Что понравилось в заказе?"></textarea></label>
+        <label>Оценка<select name="rating"><option value="5">★★★★★ — отлично</option><option value="4">★★★★☆ — хорошо</option><option value="3">★★★☆☆ — нормально</option><option value="2">★★☆☆☆ — не очень</option><option value="1">★☆☆☆☆ — плохо</option></select></label>
+        <label class="check-label"><input name="visible" type="checkbox" checked> Показывать отзыв в магазине</label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close-editor-dialog>Отмена</button><button class="button button-primary" type="submit">Сохранить отзыв <span>→</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=21" defer></script>
+</body>
+</html>
