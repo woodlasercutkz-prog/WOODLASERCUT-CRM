@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#684326">
+  <meta name="theme-color" content="#4a271d">
   <meta name="description" content="WOODLASERCUT — управление заказами, клиентами и материалами мастерской.">
 <meta name="api-base-url" content="https://cghbiymxcdvfrpuffmvr.supabase.co/functions/v1/crm-api">
 <meta name="api-data-url" content="https://cghbiymxcdvfrpuffmvr.supabase.co/functions/v1/crm-data">
@@ -14,7 +14,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
   <div class="app-shell">
@@ -37,7 +37,7 @@
         <button class="nav-link" data-view="reports"><span class="nav-icon">◒</span>Отчёты</button>
       </nav>
       <div class="sidebar-bottom">
-        <button class="nav-link install-nav" id="installButton" hidden><span class="nav-icon">⬇</span>Установить приложение</button>
+        <button class="nav-link install-nav" id="installButton"><span class="nav-icon">⬇</span>Установить приложение</button>
         <button class="nav-link" data-view="about"><span class="nav-icon">ⓘ</span>О приложении</button>
         <button class="nav-link" id="themeButton"><span class="nav-icon">◐</span>Сменить тему</button>
         <div class="profile"><div class="avatar">W</div><span><strong>WOODLASERCUT</strong><small>Владелец мастерской</small></span><span class="profile-more">···</span></div>
@@ -179,6 +179,11 @@
       </div>
     </div>
   </dialog>
+  <dialog class="gallery-photo-dialog" id="galleryPhotoDialog">
+    <button type="button" class="gallery-photo-close" data-close-gallery-photo aria-label="Закрыть фото">×</button>
+    <img id="galleryPhotoImage" data-gallery-photo-image alt="">
+    <strong id="galleryPhotoTitle"></strong>
+  </dialog>
   <dialog class="order-dialog" id="reviewDialog">
     <form id="reviewForm" class="dialog-form">
       <div class="dialog-heading"><div><span class="eyebrow">ОТЗЫВ ПОКУПАТЕЛЯ</span><h2 id="reviewDialogTitle">Добавить отзыв</h2></div><button type="button" class="icon-button" data-close-editor-dialog aria-label="Закрыть">×</button></div>
@@ -193,6 +198,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=23" defer></script>
+  <script src="app.js?v=50" defer></script>
 </body>
 </html>

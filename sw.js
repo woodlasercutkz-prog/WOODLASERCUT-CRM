@@ -1,5 +1,5 @@
-const CACHE_NAME = 'woodlasercut-pwa-v23';
-const APP_SHELL = ['./', './index.html', './style.css?v=23', './app.js?v=23', './manifest.json', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png', './assets/apple-touch-icon.png'];
+const CACHE_NAME = 'woodlasercut-pwa-v50';
+const APP_SHELL = ['./', './index.html', './style.css?v=50', './app.js?v=50', './manifest.json', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png', './assets/apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(Promise.all([
