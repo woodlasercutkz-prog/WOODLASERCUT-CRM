@@ -2,7 +2,7 @@
   "id": "./",
   "name": "WOODLASERCUT — мастерская",
   "short_name": "WoodLaserCut",
-  "description": "Заказы, клиенты и материалы мастерской — даже без интернета.",
+  "description": "Заказы, клиенты и материалы мастерской.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
@@ -11,11 +11,8 @@
   "background_color": "#eee7da",
   "theme_color": "#684326",
   "icons": [
-    {
-      "src": "assets/logo-square.png",
-      "sizes": "3901x3901",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

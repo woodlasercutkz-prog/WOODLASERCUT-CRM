@@ -6,11 +6,15 @@
   <meta name="theme-color" content="#684326">
   <meta name="description" content="WOODLASERCUT — управление заказами, клиентами и материалами мастерской.">
 <meta name="api-base-url" content="https://cghbiymxcdvfrpuffmvr.supabase.co/functions/v1/crm-api">
-<meta name="supabase-publishable-key" content="sb_publishable_M4nlyOfbTjg5wP9WZa8c3Q_OYiFaiDt">
+<meta name="api-data-url" content="https://cghbiymxcdvfrpuffmvr.supabase.co/functions/v1/crm-data">
+  <meta name="supabase-publishable-key" content="sb_publishable_M4nlyOfbTjg5wP9WZa8c3Q_OYiFaiDt">
   <title>WOODLASERCUT — мастерская под контролем</title>
-  <link rel="icon" href="assets/logo-square.png" type="image/png">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
   <div class="app-shell">
@@ -32,7 +36,7 @@
         <button class="nav-link" data-view="reports"><span class="nav-icon">◒</span>Отчёты</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="offline-card"><span class="online-dot"></span><span><strong id="connectionLabel">Локальный режим</strong><small>Данные хранятся на устройстве</small></span></div>
+        <div class="offline-card"><span class="online-dot"></span><span><strong id="connectionLabel">На связи</strong><small>Данные хранятся на сервере</small></span></div>
         <button class="nav-link" data-view="about"><span class="nav-icon">ⓘ</span>О приложении</button>
         <button class="nav-link" id="themeButton"><span class="nav-icon">◐</span>Сменить тему</button>
         <div class="profile"><div class="avatar">W</div><span><strong>WOODLASERCUT</strong><small>Владелец мастерской</small></span><span class="profile-more">···</span></div>
@@ -46,7 +50,7 @@
         <div class="topbar-actions">
           <span class="today-label" id="todayLabel"></span>
           <label class="language-picker"><span class="sr-only">Язык интерфейса</span><select id="languageSelect" aria-label="Язык интерфейса"><option value="kk">ҚАЗ</option><option value="ru">РУС</option><option value="en">ENG</option></select></label>
-          <button class="icon-button" id="installButton" hidden title="Установить приложение">⬇</button>
+          <button class="icon-button" id="installButton" hidden title="Установить приложение" aria-label="Установить приложение">⬇</button>
           <button class="button button-quiet" id="accountButton" type="button">Войти / регистрация</button>
           <button class="button button-primary top-add" data-open-order hidden>＋ <span>Новый заказ</span></button>
         </div>
@@ -165,6 +169,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=21" defer></script>
+  <script src="app.js?v=22" defer></script>
 </body>
 </html>

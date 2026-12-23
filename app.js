@@ -80,7 +80,7 @@ const UI_TRANSLATIONS = {
   'Клиенты': ['Клиенттер', 'Customers'], 'Материалы': ['Материалдар', 'Materials'], 'Редактор сайта': ['Сайт редакторы', 'Site editor'],
   'Отчёты': ['Есептер', 'Reports'], 'На главную': ['Басты бетке', 'Home'], 'РАБОЧЕЕ ПРОСТРАНСТВО': ['ЖҰМЫС КЕҢІСТІГІ', 'WORKSPACE'],
   'Мастерская': ['Шеберхана', 'Workshop'], 'На связи': ['Байланыста', 'Online'], 'Офлайн-режим': ['Офлайн режим', 'Offline mode'],
-  'Данные хранятся на устройстве': ['Деректер құрылғыда сақталады', 'Data is stored on this device'],
+  'Данные хранятся на сервере': ['Деректер серверде сақталады', 'Data is stored on the server'],
   'Сменить тему': ['Тақырыпты ауыстыру', 'Switch theme'], 'Владелец мастерской': ['Шеберхана иесі', 'Workshop owner'],
   'Новый заказ': ['Жаңа тапсырыс', 'New order'], 'Привет, мастер! ✨': ['Сәлем, шебер! ✨', 'Hello, maker! ✨'],
   'ТВОЯ МАСТЕРСКАЯ СЕГОДНЯ': ['БҮГІНГІ ШЕБЕРХАНАҢ', 'YOUR WORKSHOP TODAY'],
@@ -122,7 +122,7 @@ const UI_TRANSLATIONS = {
   'Заказы за неделю': ['Аптадағы тапсырыстар', 'Orders this week'],
   'Сумма новых заказов за последние 7 дней': ['Соңғы 7 күндегі жаңа тапсырыстар сомасы', 'Value of new orders in the last 7 days'],
   'Перенос данных': ['Деректерді тасымалдау', 'Data transfer'],
-  'Скачай резервную копию или восстанови её на этом устройстве.': ['Сақтық көшірмені жүктеп ал немесе осы құрылғыда қалпына келтір.', 'Download a backup or restore one on this device.'],
+  'Скачай резервную копию или восстанови данные из файла.': ['Сақтық көшірмені жүктеп ал немесе деректерді файлдан қалпына келтір.', 'Download a backup or restore data from a file.'],
   'Скачать резервную копию': ['Сақтық көшірмені жүктеу', 'Download backup'], 'Восстановить из JSON': ['JSON-нан қалпына келтіру', 'Restore from JSON'],
   'Очистить все данные': ['Барлық деректі өшіру', 'Clear all data'], 'Разделы сайта': ['Сайт бөлімдері', 'Site sections'],
   'Товары витрины': ['Дүкен тауарлары', 'Store products'], 'Отзывы покупателей': ['Сатып алушылар пікірлері', 'Customer reviews'],
@@ -139,7 +139,7 @@ const UI_TRANSLATIONS = {
   'Публикуй отзывы после согласия клиентов': ['Клиенттердің келісімімен пікірлерді жарияла', 'Publish reviews with customers’ permission'],
   'Показывать отзывы на витрине': ['Пікірлерді витринада көрсету', 'Show reviews on storefront'],
   'Отзывы добавляются во вкладке «Отзывы»': ['Пікірлер «Пікірлер» бөлімінде қосылады', 'Add reviews in the Reviews tab'],
-  'Изменения сохраняются только на этом устройстве.': ['Өзгерістер тек осы құрылғыда сақталады.', 'Changes are saved on this device only.'],
+  'Изменения сохраняются на сервере.': ['Өзгерістер серверде сақталады.', 'Changes are saved on the server.'],
   'Сохранить разделы': ['Бөлімдерді сақтау', 'Save sections'], 'Товары витрины': ['Дүкен тауарлары', 'Store products'],
   'Добавляй изделия, описания и фотографии.': ['Бұйымдар, сипаттамалар мен фотолар қос.', 'Add products, descriptions, and photos.'],
   '＋ Новый товар': ['＋ Жаңа тауар', '＋ New product'], 'Каталог пуст. Добавь свой первый товар.': ['Каталог бос. Алғашқы тауарыңды қос.', 'The catalog is empty. Add your first product.'],
@@ -287,16 +287,14 @@ let sellerLoginOpen = false;
 let sellerPhoneLookup = null;
 let toastTimer;
 let deferredInstallPrompt;
-let orders = readArray(KEYS.orders).map(normalizeOrder);
-let archive = readArray(KEYS.archive).map(normalizeOrder);
-let clients = readArray(KEYS.clients);
-let stock = readArray(KEYS.stock);
-let products = loadProducts();
-let siteContent = { ...DEFAULT_SITE, ...readObject(KEYS.site) };
-siteContent.sections = { ...DEFAULT_SITE.sections, ...(siteContent.sections || {}) };
-siteContent.design = { ...DEFAULT_SITE.design, ...(siteContent.design || {}) };
-let reviews = readArray(KEYS.reviews).map(normalizeReview);
-let cart = readArray(KEYS.cart).filter(item => products.some(product => product.id === item.id))
+let orders = [];
+let archive = [];
+let clients = [];
+let stock = [];
+let products = [];
+let siteContent = { ...DEFAULT_SITE, sections: { ...DEFAULT_SITE.sections }, design: { ...DEFAULT_SITE.design } };
+let reviews = [];
+let cart = readArray(KEYS.cart)
   .map(item => ({ id: item.id, quantity: Math.max(1, Math.min(99, Number(item.quantity) || 1)) }));
 const pageContent = document.getElementById('pageContent');
 const orderDialog = document.getElementById('orderDialog');
@@ -313,6 +311,256 @@ const customerVerifyForm = document.getElementById('customerVerifyForm');
 const sellerLoginForm = document.getElementById('sellerLoginForm');
 const API_BASE_URL = (document.querySelector('meta[name="api-base-url"]')?.content || '').trim().replace(/\/+$/, '');
 const SUPABASE_PUBLISHABLE_KEY = document.querySelector('meta[name="supabase-publishable-key"]')?.content || '';
+
+const DATA_API_URL = ((document.querySelector('meta[name="api-data-url"]')?.content || '').trim().replace(/\/+$/, '')) ||
+  API_BASE_URL.replace(/\/crm-api$/, '/crm-data');
+const SERVER_KEYS = ['orders', 'archive', 'clients', 'stock', 'products', 'site', 'reviews'];
+const LEGACY_KEYS = { orders: KEYS.orders, archive: KEYS.archive, clients: KEYS.clients, stock: KEYS.stock, products: KEYS.products, site: KEYS.site, reviews: KEYS.reviews };
+let dataLoaded = false;
+let loadedRole = null;
+let dataFailed = '';
+let lastDataRole = null;
+let serverSnapshot = {};
+let serverNulls = {};
+let knownOrderIds = [];
+let loadSeq = 0;
+let savingCount = 0;
+let saveChain = Promise.resolve();
+let legacyPending = false;
+
+function currentDocs() {
+  return { orders, archive, clients, stock, products, site: siteContent, reviews };
+}
+
+async function dataApi(path, options = {}) {
+  if (!DATA_API_URL) throw new Error('Не настроен адрес сервера данных.');
+  const headers = { 'Content-Type': 'application/json' };
+  if (SUPABASE_PUBLISHABLE_KEY) headers.apikey = SUPABASE_PUBLISHABLE_KEY;
+  if (authToken) headers.Authorization = `Bearer ${authToken}`;
+  let response;
+  try {
+    response = await fetch(`${DATA_API_URL}${path}`, {
+      method: options.method || 'GET',
+      headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+  } catch (error) {
+    console.error('Data API request failed.', error);
+    throw new Error('Нет связи с сервером. Проверьте подключение к интернету.');
+  }
+  let payload = null;
+  try { payload = await response.json(); } catch (error) { payload = null; }
+  if (!response.ok) {
+    const code = payload?.error?.code;
+    const messages = {
+      AUTHENTICATION_REQUIRED: 'Сессия истекла. Войдите заново.',
+      ROLE_FORBIDDEN: 'Недостаточно прав для этого действия.',
+      RATE_LIMITED: 'Слишком много попыток. Подождите и повторите.',
+      BODY_TOO_LARGE: 'Слишком большой объём данных. Уменьшите размер фотографий.',
+      ORIGIN_NOT_ALLOWED: 'Этому сайту не разрешено обращаться к серверу.',
+      OTP_SERVICE_NOT_CONFIGURED: 'Защита сервера не настроена.',
+      SUPABASE_NOT_CONFIGURED: 'Сервис Supabase не настроен.',
+      INVALID_REQUEST: payload?.error?.message || 'Проверьте введённые данные.'
+    };
+    const error = new Error(messages[code] || payload?.error?.message || 'Ошибка сервера. Попробуйте позже.');
+    error.status = response.status;
+    error.code = code;
+    throw error;
+  }
+  return payload;
+}
+
+function hasUnsavedChanges() {
+  if (authSession?.role !== 'seller' || loadedRole !== 'seller') return false;
+  const docs = currentDocs();
+  return SERVER_KEYS.some(key => serverSnapshot[key] !== JSON.stringify(docs[key]));
+}
+
+function applyServerData(data, role) {
+  const list = value => (Array.isArray(value) ? value : null);
+  const isSeller = role === 'seller';
+  products = (list(data.products) || DEFAULT_PRODUCTS).map(normalizeProduct);
+  const site = data.site && typeof data.site === 'object' && !Array.isArray(data.site) ? data.site : {};
+  siteContent = { ...DEFAULT_SITE, ...site };
+  siteContent.sections = { ...DEFAULT_SITE.sections, ...(siteContent.sections || {}) };
+  siteContent.design = { ...DEFAULT_SITE.design, ...(siteContent.design || {}) };
+  reviews = (list(data.reviews) || []).map(normalizeReview);
+  orders = isSeller ? (list(data.orders) || []).map(normalizeOrder) : [];
+  archive = isSeller ? (list(data.archive) || []).map(normalizeOrder) : [];
+  clients = isSeller ? (list(data.clients) || []) : [];
+  stock = isSeller ? (list(data.stock) || []) : [];
+  cart = cart.filter(item => products.some(product => product.id === item.id));
+  serverNulls = {};
+  SERVER_KEYS.forEach(key => { serverNulls[key] = data[key] === null || data[key] === undefined; });
+  const docs = currentDocs();
+  serverSnapshot = {};
+  SERVER_KEYS.forEach(key => { serverSnapshot[key] = JSON.stringify(docs[key]); });
+  knownOrderIds = orders.map(order => order.id);
+  loadedRole = role === 'seller' ? 'seller' : 'guest';
+}
+
+function mergeLegacyData() {
+  if (loadedRole !== 'seller') return false;
+  const readLocal = key => {
+    try {
+      const raw = localStorage.getItem(LEGACY_KEYS[key]);
+      return raw ? JSON.parse(raw) : null;
+    } catch (error) {
+      return null;
+    }
+  };
+  let changed = false;
+  const unionBy = (current, legacy, idOf, normalize) => {
+    const seen = new Set(current.map(idOf));
+    const extra = legacy.filter(item => item && !seen.has(idOf(item))).map(normalize);
+    if (!extra.length) return current;
+    changed = true;
+    return [...current, ...extra];
+  };
+  const localOrders = readLocal('orders');
+  if (Array.isArray(localOrders)) orders = unionBy(orders, localOrders, item => String(item.id), normalizeOrder);
+  const localArchive = readLocal('archive');
+  if (Array.isArray(localArchive)) archive = unionBy(archive, localArchive, item => String(item.id), normalizeOrder);
+  const localClients = readLocal('clients');
+  if (Array.isArray(localClients)) clients = unionBy(clients, localClients, item => JSON.stringify(item), item => item);
+  const localStock = readLocal('stock');
+  if (Array.isArray(localStock)) stock = unionBy(stock, localStock, item => String(item.name).toLowerCase(), item => item);
+  const localProducts = readLocal('products');
+  if (Array.isArray(localProducts) && localProducts.length &&
+      JSON.stringify(products) === JSON.stringify(DEFAULT_PRODUCTS.map(normalizeProduct))) {
+    products = localProducts.map(normalizeProduct);
+    changed = true;
+  }
+  const localSite = readLocal('site');
+  if (serverNulls.site && localSite && typeof localSite === 'object' && !Array.isArray(localSite)) {
+    siteContent = { ...DEFAULT_SITE, ...localSite };
+    siteContent.sections = { ...DEFAULT_SITE.sections, ...(siteContent.sections || {}) };
+    siteContent.design = { ...DEFAULT_SITE.design, ...(siteContent.design || {}) };
+    changed = true;
+  }
+  const localReviews = readLocal('reviews');
+  if (serverNulls.reviews && Array.isArray(localReviews) && localReviews.length) {
+    reviews = localReviews.map(normalizeReview);
+    changed = true;
+  }
+  if (changed) legacyPending = true;
+  else removeLegacyData();
+  return changed;
+}
+
+function removeLegacyData() {
+  try {
+    Object.values(LEGACY_KEYS).forEach(key => localStorage.removeItem(key));
+  } catch (error) {
+    console.error('Не удалось очистить старые локальные данные.', error);
+  }
+}
+
+async function refreshData({ silent = false } = {}) {
+  const seq = ++loadSeq;
+  let result;
+  try {
+    result = await dataApi('/api/data');
+  } catch (error) {
+    if (seq !== loadSeq) return;
+    console.error('Не удалось загрузить данные.', error);
+    if (!dataLoaded) {
+      dataFailed = error.message;
+      render();
+    } else if (!silent) {
+      showToast(error.message);
+    }
+    return;
+  }
+  if (seq !== loadSeq) return;
+  const role = result.role === 'seller' ? 'seller' : 'guest';
+  if (role === 'seller' && authSession?.role !== 'seller') return;
+  if (dataLoaded && (savingCount > 0 || hasUnsavedChanges())) return;
+  if (dataLoaded && silent) {
+    const active = document.activeElement;
+    if (active && pageContent.contains(active) && active.matches('input, textarea, select')) return;
+  }
+  const before = JSON.stringify(currentDocs());
+  applyServerData(result.data || {}, role);
+  dataLoaded = true;
+  dataFailed = '';
+  const migrated = mergeLegacyData();
+  if (migrated) persist();
+  if (!silent || before !== JSON.stringify(currentDocs())) render();
+}
+
+function handleRoleChange() {
+  const role = authSession?.role || 'guest';
+  if (role === lastDataRole) return;
+  lastDataRole = role;
+  dataLoaded = false;
+  loadedRole = null;
+  dataFailed = '';
+  if (role !== 'seller') {
+    orders = []; archive = []; clients = []; stock = [];
+    products = [];
+    reviews = [];
+  }
+  refreshData();
+}
+
+function queueSave() {
+  saveChain = saveChain.then(runSave).catch(error => console.error('Ошибка сохранения.', error));
+}
+
+async function runSave() {
+  if (authSession?.role !== 'seller' || loadedRole !== 'seller') return;
+  savingCount += 1;
+  let failed = false;
+  let needsRender = false;
+  try {
+    for (const key of SERVER_KEYS) {
+      const value = currentDocs()[key];
+      const raw = JSON.stringify(value);
+      if (serverSnapshot[key] === raw) continue;
+      try {
+        const body = key === 'orders' ? { value, knownIds: knownOrderIds } : { value };
+        const result = await dataApi(`/api/data/${key}`, { method: 'PUT', body });
+        if (key === 'orders' && Array.isArray(result.value)) {
+          const merged = result.value.map(normalizeOrder);
+          if (JSON.stringify(orders) === raw) {
+            if (JSON.stringify(merged) !== raw) { orders = merged; needsRender = true; }
+            knownOrderIds = merged.map(order => order.id);
+            serverSnapshot.orders = JSON.stringify(orders);
+          } else {
+            knownOrderIds = [...new Set([...knownOrderIds, ...value.map(order => order.id)])];
+            serverSnapshot.orders = raw;
+          }
+        } else {
+          serverSnapshot[key] = raw;
+        }
+      } catch (error) {
+        failed = true;
+        console.error(`Не удалось сохранить "${key}" на сервере.`, error);
+        if (error.status === 401) {
+          setAuthSession(null);
+          render();
+        }
+        showToast(`Не удалось сохранить на сервере: ${error.message}`);
+        break;
+      }
+    }
+    if (!failed && legacyPending) {
+      legacyPending = false;
+      removeLegacyData();
+    }
+  } finally {
+    savingCount -= 1;
+  }
+  if (needsRender) render();
+}
+
+function renderDataGate() {
+  if (dataFailed) {
+    return `<section class="panel"><div class="block-heading"><div><h2>Нет связи с сервером</h2><p>${escapeHtml(dataFailed)}</p></div></div><button class="button button-primary" data-action="retry-data">Повторить</button></section>`;
+  }
+  return '<section class="panel"><div class="block-heading"><div><h2>Загружаем данные…</h2><p>Подключаемся к серверу.</p></div></div></section>';
+}
 
 async function authApi(path, options = {}) {
   if (!API_BASE_URL) {
@@ -377,6 +625,7 @@ function setAuthSession(session) {
     sessionStorage.removeItem('crm_auth_token');
   }
   authSession = session && session.authenticated ? session : null;
+  handleRoleChange();
   const isSeller = authSession?.role === 'seller';
   document.querySelectorAll('.nav-link[data-view]').forEach(link => {
     link.hidden = !PUBLIC_VIEWS.has(link.dataset.view) && !isSeller;
@@ -513,20 +762,6 @@ function normalizeReview(review) {
   };
 }
 
-function loadProducts() {
-  try {
-    const saved = localStorage.getItem(KEYS.products);
-    if (saved === null) return DEFAULT_PRODUCTS.map(product => ({ ...product }));
-    const value = JSON.parse(saved);
-    if (!Array.isArray(value)) throw new TypeError('Список товаров должен быть массивом.');
-    return value.map(normalizeProduct);
-  } catch (error) {
-    console.error('Не удалось загрузить каталог из хранилища.', error);
-    showToast('Не удалось загрузить каталог — восстановлены стартовые товары.');
-    return DEFAULT_PRODUCTS.map(product => ({ ...product }));
-  }
-}
-
 function normalizeOrder(order) {
   return {
     id: String(order.id || createId()),
@@ -549,20 +784,18 @@ function createId() {
 
 function persist() {
   try {
-    localStorage.setItem(KEYS.orders, JSON.stringify(orders));
-    localStorage.setItem(KEYS.archive, JSON.stringify(archive));
-    localStorage.setItem(KEYS.clients, JSON.stringify(clients));
-    localStorage.setItem(KEYS.stock, JSON.stringify(stock));
     localStorage.setItem(KEYS.cart, JSON.stringify(cart));
-    localStorage.setItem(KEYS.products, JSON.stringify(products));
-    localStorage.setItem(KEYS.site, JSON.stringify(siteContent));
-    localStorage.setItem(KEYS.reviews, JSON.stringify(reviews));
-    return true;
   } catch (error) {
-    console.error('Не удалось сохранить данные мастерской.', error);
-    showToast('Не удалось сохранить данные. Возможно, хранилище заполнено.');
-    return false;
+    console.error('Не удалось сохранить корзину.', error);
   }
+  if (authSession?.role === 'seller') {
+    if (!dataLoaded || loadedRole !== 'seller') {
+      showToast('Данные ещё не загружены с сервера. Подождите и повторите.');
+      return false;
+    }
+    queueSave();
+  }
+  return true;
 }
 
 function escapeHtml(value) {
@@ -681,7 +914,7 @@ function render() {
     link.classList.toggle('active', link.dataset.mobileView === currentView);
   });
   document.querySelector('[data-mobile-action="cart"]').classList.remove('active');
-  pageContent.innerHTML = ({
+  pageContent.innerHTML = (dataLoaded ? ({
     store: renderStore,
     gallery: renderGallery,
     about: renderAbout,
@@ -693,9 +926,9 @@ function render() {
     reports: renderReports,
     editor: renderEditor,
     requests: renderSellerRequests
-  })[currentView]();
-  if (currentView === 'store') applyStoreFilters();
-  if (currentView === 'orders') drawOrders();
+  }) : ({ [currentView]: renderDataGate }))[currentView]();
+  if (dataLoaded && currentView === 'store') applyStoreFilters();
+  if (dataLoaded && currentView === 'orders') drawOrders();
   applySiteAppearance();
   localizeInterface();
   document.getElementById('todayLabel').textContent = new Intl.DateTimeFormat(getLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
@@ -866,7 +1099,7 @@ function renderSectionEditor() {
         <label>Размер заголовков <output data-font-size-output="heading">${siteContent.design.headingFontSize}px</output><input name="headingFontSize" type="range" min="24" max="48" step="1" value="${siteContent.design.headingFontSize}"></label>
       </div>
     </section>
-    <div class="editor-savebar"><span>Изменения сохраняются только на этом устройстве.</span><button class="button button-primary" type="submit">Сохранить разделы</button></div>
+    <div class="editor-savebar"><span>Изменения сохраняются на сервере.</span><button class="button button-primary" type="submit">Сохранить разделы</button></div>
   </form>`;
 }
 
@@ -1111,7 +1344,7 @@ function renderReports() {
   return `${pageHeading('Отчёты', 'Цифры помогают мастерской расти.', exportButtons)}
     <div class="report-summary"><article class="report-card"><span>Активные заказы на сумму</span><strong>${money(revenue)}</strong></article><article class="report-card"><span>Уже оплачено</span><strong>${money(paid)}</strong></article><article class="report-card"><span>Ожидает оплаты</span><strong>${money(outstanding)}</strong></article></div>
     <section class="panel chart-panel"><div class="block-heading"><div><h2>Заказы за неделю</h2><p>Сумма новых заказов за последние 7 дней</p></div></div><div class="chart">${bars}</div></section>
-    <section class="panel chart-panel"><div class="block-heading"><div><h2>Перенос данных</h2><p>Скачай резервную копию или восстанови её на этом устройстве.</p></div></div><div class="toolbar"><button class="button button-quiet" data-action="export-json">Скачать резервную копию</button><label class="button button-quiet" for="importFile">Восстановить из JSON</label><input id="importFile" type="file" accept="application/json,.json" hidden><button class="button button-quiet" data-action="clear-data">Очистить все данные</button></div></section>`;
+    <section class="panel chart-panel"><div class="block-heading"><div><h2>Перенос данных</h2><p>Скачай резервную копию или восстанови данные из файла.</p></div></div><div class="toolbar"><button class="button button-quiet" data-action="export-json">Скачать резервную копию</button><label class="button button-quiet" for="importFile">Восстановить из JSON</label><input id="importFile" type="file" accept="application/json,.json" hidden><button class="button button-quiet" data-action="clear-data">Очистить все данные</button></div></section>`;
 }
 
 document.addEventListener('click', event => {
@@ -1360,7 +1593,7 @@ orderForm.addEventListener('submit', async event => {
   showToast('Заказ добавлен — пусть получится красиво! ✨');
 });
 
-checkoutForm.addEventListener('submit', event => {
+checkoutForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (!cart.length) {
     checkoutDialog.close();
@@ -1368,33 +1601,35 @@ checkoutForm.addEventListener('submit', event => {
     return;
   }
   const formData = new FormData(checkoutForm);
-  const items = cart.map(item => {
-    const product = products.find(entry => entry.id === item.id);
-    return product ? `${product.name} × ${item.quantity}` : '';
-  }).filter(Boolean);
-  const categories = [...new Set(cart.map(item => products.find(entry => entry.id === item.id)?.category).filter(Boolean))];
-  const order = normalizeOrder({
-    id: createId(),
-    customer: String(formData.get('customer')).trim(),
-    phone: String(formData.get('phone')).trim(),
-    product: items.join(', '),
-    category: categories.length === 1 ? categories[0] : 'Мастерская',
-    price: cartTotal(),
-    status: 'Новый',
-    note: String(formData.get('note') || '').trim(),
-    date: new Date().toISOString()
-  });
-  const previousCart = cart;
-  orders.unshift(order);
-  cart = [];
-  if (!persist()) {
-    orders.shift();
-    cart = previousCart;
+  const submitButton = checkoutForm.querySelector('[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
+  try {
+    await dataApi('/api/orders', {
+      method: 'POST',
+      body: {
+        customer: String(formData.get('customer') || '').trim(),
+        phone: String(formData.get('phone') || '').trim(),
+        note: String(formData.get('note') || '').trim(),
+        items: cart.map(item => ({ id: item.id, quantity: item.quantity }))
+      }
+    });
+  } catch (error) {
+    console.error('Не удалось отправить заказ.', error);
+    showToast(`Не удалось оформить заказ: ${error.message}`);
+    if (submitButton) submitButton.disabled = false;
     return;
   }
+  if (submitButton) submitButton.disabled = false;
+  cart = [];
+  saveCart();
   checkoutForm.reset();
   checkoutDialog.close();
-  currentView = 'orders';
+  if (authSession?.role === 'seller') {
+    refreshData({ silent: true });
+    currentView = 'orders';
+  } else {
+    currentView = 'store';
+  }
   render();
   showToast('Заказ оформлен! Скоро свяжемся с тобой ✨');
 });
@@ -1644,6 +1879,11 @@ function handleAction(button) {
       render();
       showToast('Материал удалён со склада');
       break;
+    case 'retry-data':
+      dataFailed = '';
+      render();
+      refreshData();
+      break;
     case 'refresh-requests':
       loadSellerRequests().then(render).catch(showAuthError);
       break;
@@ -1810,7 +2050,12 @@ async function importBackup(file) {
 }
 
 if (localStorage.getItem(KEYS.theme) === 'dark') document.body.classList.add('dark');
+const restoredAuthToken = authToken;
 setAuthSession(null);
+if (restoredAuthToken) {
+  authToken = restoredAuthToken;
+  sessionStorage.setItem('crm_auth_token', restoredAuthToken);
+}
 render();
 restoreAuthSession();
 
@@ -1824,19 +2069,46 @@ function updateConnection() {
 updateConnection();
 
 const isInstallableContext = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-if (isInstallableContext) {
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-    document.getElementById('installButton').hidden = false;
-  });
-}
-document.getElementById('installButton').addEventListener('click', async () => {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
+const installButton = document.getElementById('installButton');
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (isInstallableContext && !isStandalone) installButton.hidden = false;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
-  document.getElementById('installButton').hidden = true;
+  installButton.hidden = true;
+  showToast('Приложение установлено');
+});
+installButton.addEventListener('click', async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    return;
+  }
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  alert(isIos
+    ? 'Чтобы установить приложение на iPhone/iPad: откройте сайт в Safari, нажмите «Поделиться» и выберите «На экран “Домой”».'
+    : 'Чтобы установить приложение: откройте меню браузера (три точки) и выберите «Установить приложение» или «Добавить на главный экран».');
+});
+
+setInterval(() => {
+  if (document.hidden || authSession?.role !== 'seller' || loadedRole !== 'seller') return;
+  refreshData({ silent: true });
+}, 30000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && authSession?.role === 'seller' && loadedRole === 'seller') refreshData({ silent: true });
+});
+window.addEventListener('online', () => {
+  if (hasUnsavedChanges()) queueSave();
+});
+window.addEventListener('beforeunload', event => {
+  if (savingCount > 0 || hasUnsavedChanges()) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
 });
 
 if (isInstallableContext && 'serviceWorker' in navigator) {
