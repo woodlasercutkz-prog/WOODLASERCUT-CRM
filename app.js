@@ -45,12 +45,12 @@ const PRODUCT_CATEGORY_SHORTLIST = [
 ];
 let activeStoreCategory = '*';
 const DEFAULT_PRODUCTS = [
-  { id: 'nameplate', name: 'Именная табличка', category: 'Фанера', storeCategory: 'Надписи на дощечки под заказ', price: 8500, art: '✿', color: '#fbe5cc', tag: 'Хит мастерской', description: 'Тёплая деталь с именем для дома или мастерской.', image: '', visible: true },
-  { id: 'keychain', name: 'Брелок с гравировкой', category: 'Фанера', storeCategory: 'Брелки', price: 2500, art: '♡', color: '#f9dbe5', tag: 'Маленькая радость', description: 'Небольшой подарок с личной гравировкой.', image: '', visible: true },
-  { id: 'nightlight', name: 'Ночник «Уют»', category: 'Акрил', storeCategory: 'Именные сувениры и подарки', price: 12500, art: '☼', color: '#e5e0ff', tag: 'Тёплый свет', description: 'Мягкий свет и персональный дизайн для уютного вечера.', image: '', visible: true },
-  { id: 'cake-topper', name: 'Свадебный топпер', category: 'Фанера', storeCategory: 'Именные сувениры и подарки', price: 3500, art: '✧', color: '#f9edc9', tag: 'Для особенного дня', description: 'Декор для торта с именами и важной датой.', image: '', visible: true },
-  { id: 'organizer', name: 'Настольный органайзер', category: 'Фанера', storeCategory: 'Органайзеры', price: 6500, art: '▤', color: '#dff1e7', tag: 'Порядок с душой', description: 'Удобное место для мелочей и любимых инструментов.', image: '', visible: true },
-  { id: 'flower-decor', name: 'Декор «Цветы»', category: 'Оргстекло', storeCategory: 'Декор на стену', price: 7200, art: '❀', color: '#f7dff0', tag: 'Добавь красок', description: 'Лёгкое цветочное украшение, созданное специально для тебя.', image: '', visible: true }
+  { id: 'nameplate', name: 'Именная табличка', category: 'Фанера', storeCategory: 'Надписи на дощечки под заказ', price: 8500, stock: 4, art: '✿', color: '#fbe5cc', tag: 'Хит мастерской', description: 'Тёплая деталь с именем для дома или мастерской.', image: '', visible: true },
+  { id: 'keychain', name: 'Брелок с гравировкой', category: 'Фанера', storeCategory: 'Брелки', price: 2500, stock: 8, art: '♡', color: '#f9dbe5', tag: 'Маленькая радость', description: 'Небольшой подарок с личной гравировкой.', image: '', visible: true },
+  { id: 'nightlight', name: 'Ночник «Уют»', category: 'Акрил', storeCategory: 'Именные сувениры и подарки', price: 12500, stock: 2, art: '☼', color: '#e5e0ff', tag: 'Тёплый свет', description: 'Мягкий свет и персональный дизайн для уютного вечера.', image: '', visible: true },
+  { id: 'cake-topper', name: 'Свадебный топпер', category: 'Фанера', storeCategory: 'Именные сувениры и подарки', price: 3500, stock: 0, art: '✧', color: '#f9edc9', tag: 'Для особенного дня', description: 'Декор для торта с именами и важной датой.', image: '', visible: true },
+  { id: 'organizer', name: 'Настольный органайзер', category: 'Фанера', storeCategory: 'Органайзеры', price: 6500, stock: 3, art: '▤', color: '#dff1e7', tag: 'Порядок с душой', description: 'Удобное место для мелочей и любимых инструментов.', image: '', visible: true },
+  { id: 'flower-decor', name: 'Декор «Цветы»', category: 'Оргстекло', storeCategory: 'Декор на стену', price: 7200, stock: 0, art: '❀', color: '#f7dff0', tag: 'Добавь красок', description: 'Лёгкое цветочное украшение, созданное специально для тебя.', image: '', visible: true }
 ];
 const DEFAULT_SITE = {
   heroEyebrow: 'СДЕЛАНО ВРУЧНУЮ · С ЛЮБОВЬЮ',
@@ -303,6 +303,7 @@ const checkoutDialog = document.getElementById('checkoutDialog');
 const checkoutForm = document.getElementById('checkoutForm');
 const productDialog = document.getElementById('productDialog');
 const productForm = document.getElementById('productForm');
+const productDetailDialog = document.getElementById('productDetailDialog');
 const reviewDialog = document.getElementById('reviewDialog');
 const reviewForm = document.getElementById('reviewForm');
 const authDialog = document.getElementById('authDialog');
@@ -743,6 +744,7 @@ function normalizeProduct(product) {
     category: String(product.category || 'Другое').slice(0, 60),
     storeCategory: String(inferProductStoreCategory(product)).slice(0, 80),
     price: Math.max(0, Number(product.price) || 0),
+    stock: Math.max(0, Math.floor(Number(product.stock) || 0)),
     art: String(product.art || '✦').slice(0, 4),
     color: /^#[0-9a-f]{6}$/i.test(product.color) ? product.color : '#e5d2b2',
     tag: String(product.tag || '').slice(0, 60),
@@ -973,7 +975,7 @@ function renderStore() {
   const cards = visibleProducts.map(product => {
     const searchableText = `${product.name} ${product.description} ${product.storeCategory} ${product.category}`.toLowerCase();
     return `
-    <article class="product-card" data-product-name="${escapeHtml(product.name.toLowerCase())}" data-store-category="${escapeHtml(product.storeCategory)}" data-search="${escapeHtml(searchableText)}">
+    <article class="product-card" data-product-id="${escapeHtml(product.id)}" data-product-name="${escapeHtml(product.name.toLowerCase())}" data-store-category="${escapeHtml(product.storeCategory)}" data-search="${escapeHtml(searchableText)}">
       <div class="product-art" style="--art-color:${escapeHtml(product.color)}">${product.image ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">` : `<span>${escapeHtml(product.art)}</span>`}${product.tag ? `<small>${escapeHtml(product.tag)}</small>` : ''}</div>
       <div class="product-info"><span class="product-category">${escapeHtml(productCategoryLabel(product.storeCategory))}</span><h3>${escapeHtml(product.name)}</h3>${product.description ? `<p class="product-description">${escapeHtml(product.description)}</p>` : ''}<div class="product-buy"><strong>${money(product.price)}</strong><button class="button button-primary button-small" data-action="add-to-cart" data-product-id="${escapeHtml(product.id)}">＋ ${escapeHtml(translateText('В корзину'))}</button></div></div>
     </article>`;
@@ -1141,6 +1143,7 @@ function openProductEditor(product = null) {
   storeCategorySelect.value = product?.storeCategory || PRODUCT_CATEGORIES[0].name;
   productForm.elements.category.value = product?.category || '';
   productForm.elements.price.value = product?.price ?? '';
+  productForm.elements.stock.value = product?.stock ?? 0;
   productForm.elements.tag.value = product?.tag || '';
   productForm.elements.description.value = product?.description || '';
   productForm.elements.visible.checked = product ? product.visible : true;
@@ -1148,6 +1151,31 @@ function openProductEditor(product = null) {
   preview.hidden = !product?.image;
   preview.src = product?.image || '';
   productDialog.showModal();
+}
+
+function openProductDetail(productId) {
+  const product = products.find(item => item.id === productId);
+  if (!product) return;
+  const image = document.getElementById('productDetailImage');
+  const art = document.getElementById('productDetailArt');
+  const preorder = document.getElementById('productDetailPreorder');
+  document.getElementById('productDetailName').textContent = product.name;
+  document.getElementById('productDetailCategory').textContent = productCategoryLabel(product.storeCategory);
+  document.getElementById('productDetailDescription').textContent = product.description || 'Подробности изделия можно уточнить в чате.';
+  document.getElementById('productDetailMaterial').textContent = product.category;
+  document.getElementById('productDetailPrice').textContent = money(product.price);
+  document.getElementById('productDetailStock').textContent = product.stock > 0 ? `${product.stock} шт.` : 'Нет в наличии';
+  image.classList.remove('fullscreen');
+  image.hidden = !product.image;
+  image.src = product.image || '';
+  image.alt = product.name;
+  art.hidden = Boolean(product.image);
+  art.textContent = product.art;
+  art.style.setProperty('--art-color', product.color);
+  preorder.hidden = product.stock > 0;
+  const chatText = `Здравствуйте! Хочу уточнить заказ: ${product.name}, ${money(product.price)}.`;
+  document.getElementById('productDetailChat').href = `https://wa.me/?text=${encodeURIComponent(chatText)}`;
+  productDetailDialog.showModal();
 }
 
 function openReviewEditor(review = null) {
@@ -1469,6 +1497,14 @@ document.addEventListener('click', event => {
     if (reviewDialog.open) reviewDialog.close();
     return;
   }
+  if (event.target.closest('[data-close-product-detail]')) {
+    productDetailDialog.close();
+    return;
+  }
+  if (event.target.closest('[data-product-detail-image]')) {
+    event.target.closest('[data-product-detail-image]').classList.toggle('fullscreen');
+    return;
+  }
   if (event.target.closest('#themeButton')) {
     document.body.classList.toggle('dark');
     localStorage.setItem(KEYS.theme, document.body.classList.contains('dark') ? 'dark' : 'light');
@@ -1479,7 +1515,12 @@ document.addEventListener('click', event => {
     return;
   }
   const action = event.target.closest('[data-action]');
-  if (action) handleAction(action);
+  if (action) {
+    handleAction(action);
+    return;
+  }
+  const productCard = event.target.closest('.product-card[data-product-id]');
+  if (productCard) openProductDetail(productCard.dataset.productId);
 });
 
 document.addEventListener('change', event => {
@@ -1575,6 +1616,7 @@ orderForm.addEventListener('submit', async event => {
     product: String(formData.get('product')).trim(),
     category: formData.get('category'),
     price: formData.get('price'),
+    stock: formData.get('stock'),
     status: formData.get('status'),
     paid: formData.has('paid'),
     note: String(formData.get('note') || '').trim(),
@@ -2063,8 +2105,10 @@ window.addEventListener('online', updateConnection);
 window.addEventListener('offline', updateConnection);
 function updateConnection() {
   const label = document.getElementById('connectionLabel');
-  label.textContent = navigator.onLine ? 'На связи' : 'Офлайн-режим';
-  document.querySelector('.online-dot').style.background = navigator.onLine ? '#53c495' : '#f0a351';
+  label.textContent = navigator.onLine ? 'Сервер' : 'Офлайн';
+  const indicator = document.querySelector('.server-dot');
+  indicator.classList.toggle('offline', !navigator.onLine);
+  indicator.parentElement.setAttribute('aria-label', navigator.onLine ? 'Сервер подсоединен' : 'Сервер недоступен');
 }
 updateConnection();
 

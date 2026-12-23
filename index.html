@@ -14,14 +14,15 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="На главную">
-        <span class="brand-mark"><img src="assets/logo-square.png" alt=""></span>
+        <span class="brand-mark"><img src="assets/icon-192.png" alt=""></span>
         <span class="brand-copy"><strong>wood<span>laser</span>cut</strong><small>МАСТЕРСКАЯ</small></span>
+        <span class="server-status" aria-label="Сервер подсоединен"><span class="server-dot"></span><span id="connectionLabel">Сервер</span></span>
       </a>
       <div class="workspace-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
       <nav class="main-nav" aria-label="Основная навигация">
@@ -36,7 +37,7 @@
         <button class="nav-link" data-view="reports"><span class="nav-icon">◒</span>Отчёты</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="offline-card"><span class="online-dot"></span><span><strong id="connectionLabel">На связи</strong><small>Данные хранятся на сервере</small></span></div>
+        <button class="nav-link install-nav" id="installButton" hidden><span class="nav-icon">⬇</span>Установить приложение</button>
         <button class="nav-link" data-view="about"><span class="nav-icon">ⓘ</span>О приложении</button>
         <button class="nav-link" id="themeButton"><span class="nav-icon">◐</span>Сменить тему</button>
         <div class="profile"><div class="avatar">W</div><span><strong>WOODLASERCUT</strong><small>Владелец мастерской</small></span><span class="profile-more">···</span></div>
@@ -50,7 +51,6 @@
         <div class="topbar-actions">
           <span class="today-label" id="todayLabel"></span>
           <label class="language-picker"><span class="sr-only">Язык интерфейса</span><select id="languageSelect" aria-label="Язык интерфейса"><option value="kk">ҚАЗ</option><option value="ru">РУС</option><option value="en">ENG</option></select></label>
-          <button class="icon-button" id="installButton" hidden title="Установить приложение" aria-label="Установить приложение">⬇</button>
           <button class="button button-quiet" id="accountButton" type="button">Войти / регистрация</button>
           <button class="button button-primary top-add" data-open-order hidden>＋ <span>Новый заказ</span></button>
         </div>
@@ -148,12 +148,36 @@
         <label>Материал<input name="category" required maxlength="60" placeholder="Например, фанера 3 мм"></label>
         <label>Цена, ₸<input name="price" type="number" min="0" step="1" required placeholder="5000"></label>
         <label>Метка на карточке<input name="tag" maxlength="60" placeholder="Новинка мастерской"></label>
+        <label>Количество на складе<input name="stock" type="number" min="0" step="1" required placeholder="5"></label>
         <label class="form-wide">Описание<textarea name="description" rows="3" maxlength="240" placeholder="Расскажи о материале, размере и особенностях изделия"></textarea></label>
         <label class="form-wide">Фотография изделия<input name="image" type="file" accept="image/*"><img class="editor-image-preview" id="productImagePreview" alt="Предпросмотр товара" hidden></label>
         <label class="check-label form-wide"><input id="productVisible" name="visible" type="checkbox" checked> Показывать товар в магазине</label>
       </div>
       <div class="dialog-actions"><button type="button" class="button button-quiet" data-close-editor-dialog>Отмена</button><button class="button button-primary" type="submit">Сохранить товар <span>→</span></button></div>
     </form>
+  </dialog>
+  <dialog class="order-dialog product-detail-dialog" id="productDetailDialog">
+    <div class="product-detail">
+      <div class="dialog-heading"><div><span class="eyebrow">РАЗВЕРНУТАЯ КАРТОЧКА</span><h2 id="productDetailName"></h2></div><button type="button" class="icon-button" data-close-product-detail aria-label="Закрыть">×</button></div>
+      <div class="product-detail-layout">
+        <div class="product-detail-photo-wrap">
+          <img id="productDetailImage" data-product-detail-image alt="" hidden>
+          <div id="productDetailArt" class="product-detail-art" aria-hidden="true"></div>
+          <span id="productDetailPreorder" class="preorder-badge" hidden>Предзаказ</span>
+        </div>
+        <div class="product-detail-copy">
+          <span id="productDetailCategory" class="product-category"></span>
+          <p id="productDetailDescription"></p>
+          <dl class="product-detail-specs">
+            <div><dt>Материал</dt><dd id="productDetailMaterial"></dd></div>
+            <div><dt>Цена</dt><dd id="productDetailPrice"></dd></div>
+            <div><dt>На складе</dt><dd id="productDetailStock"></dd></div>
+          </dl>
+          <a id="productDetailChat" class="button button-primary product-chat-button" target="_blank" rel="noopener noreferrer">Уточнить заказ в чате <span>→</span></a>
+          <small class="product-detail-note">Нажмите на фото, чтобы открыть его на весь экран. Повторное нажатие свернет фото.</small>
+        </div>
+      </div>
+    </div>
   </dialog>
   <dialog class="order-dialog" id="reviewDialog">
     <form id="reviewForm" class="dialog-form">
@@ -169,6 +193,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=22" defer></script>
+  <script src="app.js?v=23" defer></script>
 </body>
 </html>
