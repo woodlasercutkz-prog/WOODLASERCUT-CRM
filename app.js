@@ -2063,35 +2063,53 @@ window.addEventListener('online', updateConnection);
 window.addEventListener('offline', updateConnection);
 function updateConnection() {
   const label = document.getElementById('connectionLabel');
+  if (!label) return;
   label.textContent = navigator.onLine ? 'На связи' : 'Офлайн-режим';
-  document.querySelector('.online-dot').style.background = navigator.onLine ? '#53c495' : '#f0a351';
+  const dot = document.querySelector('.online-dot');
+  if (dot) dot.style.background = navigator.onLine ? '#53c495' : '#f0a351';
 }
 updateConnection();
 
 const isInstallableContext = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-const installButton = document.getElementById('installButton');
+const installButtons = Array.from(document.querySelectorAll('[data-install]'));
+const installDialog = document.getElementById('installDialog');
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-if (isInstallableContext && !isStandalone) installButton.hidden = false;
+function setInstallVisible(visible) {
+  installButtons.forEach(button => { button.hidden = !visible; });
+}
+if (isInstallableContext && !isStandalone) setInstallVisible(true);
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
   deferredInstallPrompt = event;
 });
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
-  installButton.hidden = true;
+  setInstallVisible(false);
   showToast('Приложение установлено');
 });
-installButton.addEventListener('click', async () => {
+function openInstallHelp() {
+  const agent = navigator.userAgent;
+  const isIos = /iphone|ipad|ipod/i.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const platform = isIos ? 'ios' : /android/i.test(agent) ? 'android' : 'desktop';
+  installDialog.querySelectorAll('[data-install-platform]').forEach(step => {
+    step.classList.toggle('current', step.dataset.installPlatform === platform);
+  });
+  if (!installDialog.open) installDialog.showModal();
+}
+async function startInstall() {
   if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
+    const promptEvent = deferredInstallPrompt;
     deferredInstallPrompt = null;
+    promptEvent.prompt();
+    await promptEvent.userChoice;
     return;
   }
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  alert(isIos
-    ? 'Чтобы установить приложение на iPhone/iPad: откройте сайт в Safari, нажмите «Поделиться» и выберите «На экран “Домой”».'
-    : 'Чтобы установить приложение: откройте меню браузера (три точки) и выберите «Установить приложение» или «Добавить на главный экран».');
+  openInstallHelp();
+}
+installButtons.forEach(button => button.addEventListener('click', startInstall));
+installDialog.querySelectorAll('[data-close-install]').forEach(button => button.addEventListener('click', () => installDialog.close()));
+installDialog.addEventListener('click', event => {
+  if (event.target === installDialog) installDialog.close();
 });
 
 setInterval(() => {

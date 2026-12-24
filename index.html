@@ -15,7 +15,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css?v=22">
-  <link rel="stylesheet" href="festive.css?v=1">
+  <link rel="stylesheet" href="modern.css?v=1">
+  <link rel="stylesheet" href="festive.css?v=2">
 </head>
 <body>
   <div class="app-shell">
@@ -37,7 +38,10 @@
         <button class="nav-link" data-view="reports"><span class="nav-icon">◒</span>Отчёты</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="offline-card"><span class="online-dot"></span><span><strong id="connectionLabel">На связи</strong><small>Данные хранятся на сервере</small></span></div>
+        <button class="install-cta" id="installCta" type="button" data-install hidden>
+          <span class="install-cta-icon" aria-hidden="true">⬇</span>
+          <span><strong>Установить приложение</strong><small>Смартфон · планшет · ПК</small></span>
+        </button>
         <button class="nav-link" data-view="about"><span class="nav-icon">ⓘ</span>О приложении</button>
         <button class="nav-link" id="themeButton"><span class="nav-icon">◐</span>Сменить тему</button>
         <div class="profile"><div class="avatar">W</div><span><strong>WOODLASERCUT</strong><small>Владелец мастерской</small></span><span class="profile-more">···</span></div>
@@ -51,7 +55,7 @@
         <div class="topbar-actions">
           <span class="today-label" id="todayLabel"></span>
           <label class="language-picker"><span class="sr-only">Язык интерфейса</span><select id="languageSelect" aria-label="Язык интерфейса"><option value="kk">ҚАЗ</option><option value="ru">РУС</option><option value="en">ENG</option></select></label>
-          <button class="icon-button" id="installButton" hidden title="Установить приложение" aria-label="Установить приложение">⬇</button>
+          <button class="icon-button" id="installButton" data-install hidden title="Установить приложение" aria-label="Установить приложение">⬇</button>
           <button class="button button-quiet" id="accountButton" type="button">Войти / регистрация</button>
           <button class="button button-primary top-add" data-open-order hidden>＋ <span>Новый заказ</span></button>
         </div>
@@ -75,6 +79,18 @@
       <span class="mobile-bottom-icon">♙</span><span>Профиль</span>
     </button>
   </nav>
+
+  <dialog class="order-dialog install-dialog" id="installDialog">
+    <div class="dialog-form">
+      <div class="dialog-heading"><div><span class="eyebrow">ПРИЛОЖЕНИЕ</span><h2>Установить WOODLASERCUT</h2></div><button type="button" class="icon-button" data-close-install aria-label="Закрыть">×</button></div>
+      <div class="install-steps">
+        <div class="install-step" data-install-platform="android"><strong>📱 Смартфон и планшет Android</strong><p>Откройте сайт в Chrome, нажмите меню «⋮» и выберите «Установить приложение» или «Добавить на главный экран».</p></div>
+        <div class="install-step" data-install-platform="ios"><strong>🍎 iPhone и iPad</strong><p>Откройте сайт в Safari, нажмите «Поделиться» и выберите «На экран “Домой”».</p></div>
+        <div class="install-step" data-install-platform="desktop"><strong>💻 Компьютер (Windows, Mac, Linux)</strong><p>В Chrome или Edge нажмите значок установки в правой части адресной строки либо меню «⋮» → «Установить WOODLASERCUT». В Safari на Mac: «Поделиться» → «Добавить в Dock».</p></div>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-primary" data-close-install>Понятно</button></div>
+    </div>
+  </dialog>
 
   <dialog class="order-dialog" id="orderDialog">
     <form id="orderForm" class="dialog-form">

@@ -150,10 +150,10 @@
 .festive .button-primary {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--fest-red), #e8644b);
-  box-shadow: 0 6px 16px rgba(210, 59, 59, .35);
+  background: linear-gradient(180deg, #ee6c5a 0%, #d23b3b 56%, #a92a2f 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.2), 0 1px 1px rgba(90,10,10,.3), 0 10px 20px -8px rgba(210, 59, 59, .7);
 }
-.festive .button-primary:hover { background: linear-gradient(135deg, var(--fest-red-dark), var(--fest-red)); }
+.festive .button-primary:hover { background: linear-gradient(180deg, #f4776a 0%, #dc4343 56%, #b02f34 100%); }
 .festive .button-primary::after {
   content: "";
   position: absolute;
@@ -169,7 +169,7 @@
   0%, 60% { left: -70%; }
   100% { left: 130%; }
 }
-.festive .nav-link.active { box-shadow: inset 3px 0 0 var(--fest-red); }
+.festive .nav-link.active { box-shadow: inset 3px 0 0 var(--fest-red), inset 0 1px 0 rgba(255,255,255,.45), 0 12px 22px -10px rgba(184,104,47,.8); }
 .festive .product-card { position: relative; }
 .festive .product-card::after {
   content: "✦";
