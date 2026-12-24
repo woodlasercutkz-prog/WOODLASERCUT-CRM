@@ -1,0 +1,245 @@
+/* Новогоднее оформление WOODLASERCUT. Включается классом .festive на <body>. */
+:root {
+  --fest-red: #d23b3b;
+  --fest-red-dark: #a92a2f;
+  --fest-green: #2f8f5b;
+  --fest-gold: #f2c14e;
+  --fest-blue: #4aa3e8;
+}
+
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Гирлянда */
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  height: 34px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.garland::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -2%;
+  width: 104%;
+  height: 16px;
+  border-bottom: 2px solid #3a4a3f;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  opacity: .75;
+}
+.garland-bulb {
+  position: absolute;
+  top: 8px;
+  width: 9px;
+  height: 14px;
+  margin-left: -4px;
+  border-radius: 50% 50% 55% 55%;
+  background: var(--bulb);
+  box-shadow: 0 0 10px 3px var(--bulb);
+  animation: bulbBlink 2.4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.garland-bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #3a4a3f;
+}
+@keyframes bulbBlink {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: .35; filter: brightness(.7); box-shadow: 0 0 3px 1px var(--bulb); }
+}
+
+/* Отступ под гирлянду */
+.festive .topbar { top: 18px; }
+.festive .main-area::before {
+  content: "";
+  display: block;
+  height: 18px;
+}
+.festive .sidebar { top: 18px; }
+
+/* Праздничная плашка в шапке */
+.festive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: linear-gradient(110deg, var(--fest-red), #e8644b 40%, var(--fest-gold) 60%, #e8644b 80%, var(--fest-red));
+  background-size: 250% 100%;
+  box-shadow: 0 4px 14px rgba(210, 59, 59, .35);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  animation: badgeShine 6s linear infinite;
+}
+@keyframes badgeShine {
+  from { background-position: 0 0; }
+  to { background-position: -250% 0; }
+}
+.festive-badge .tree { display: inline-block; animation: treeSway 3s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes treeSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+/* Шапка Деда Мороза на логотипе */
+.festive .brand-mark { position: relative; overflow: visible; }
+.festive .brand-mark img { border-radius: 14px; }
+.festive .brand-mark::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -17px;
+  width: 36px;
+  height: 25px;
+  background: linear-gradient(160deg, #e24b4b, var(--fest-red-dark));
+  clip-path: polygon(0 100%, 62% 0, 100% 100%);
+  transform: rotate(-16deg);
+  z-index: 2;
+}
+.festive .brand-mark::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: -2px;
+  width: 44px;
+  height: 9px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  transform: rotate(-10deg);
+  z-index: 3;
+}
+.festive .brand::before {
+  content: "";
+  position: absolute;
+  margin: -21px 0 0 20px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, .9);
+  z-index: 4;
+  animation: pompom 2s ease-in-out infinite;
+}
+.festive .brand { position: relative; }
+@keyframes pompom {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-3px, 2px); }
+}
+
+/* Кнопки и карточки */
+.festive .button-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--fest-red), #e8644b);
+  box-shadow: 0 6px 16px rgba(210, 59, 59, .35);
+}
+.festive .button-primary:hover { background: linear-gradient(135deg, var(--fest-red-dark), var(--fest-red)); }
+.festive .button-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg);
+  animation: btnShine 4.5s ease-in-out infinite;
+}
+@keyframes btnShine {
+  0%, 60% { left: -70%; }
+  100% { left: 130%; }
+}
+.festive .nav-link.active { box-shadow: inset 3px 0 0 var(--fest-red); }
+.festive .product-card { position: relative; }
+.festive .product-card::after {
+  content: "✦";
+  position: absolute;
+  top: 8px;
+  right: 11px;
+  z-index: 2;
+  color: var(--fest-gold);
+  font-size: 18px;
+  text-shadow: 0 0 8px rgba(242, 193, 78, .9);
+  animation: twinkle 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.festive .product-card:nth-child(2n)::after { animation-delay: .8s; }
+.festive .product-card:nth-child(3n)::after { animation-delay: 1.5s; }
+@keyframes twinkle {
+  0%, 100% { transform: scale(.8) rotate(0); opacity: .55; }
+  50% { transform: scale(1.25) rotate(25deg); opacity: 1; }
+}
+.festive .hero-sparkle { animation: twinkle 2.2s ease-in-out infinite; }
+.festive .hero-heart { animation: floaty 3.4s ease-in-out infinite; }
+.festive .hero-flower { animation: floaty 4.2s ease-in-out infinite; }
+@keyframes floaty {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+.festive .panel,
+.festive .stat-card { position: relative; }
+.festive .stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(90deg, var(--fest-red) 0 14px, var(--fest-gold) 14px 28px, var(--fest-green) 28px 42px);
+  opacity: .85;
+}
+
+/* Подвал */
+.festive .footer::after {
+  content: " 🎄 С Новым годом!";
+  color: var(--fest-red);
+  font-weight: 700;
+}
+
+/* Кнопка включения/выключения */
+.festive-toggle { font-size: 16px; }
+body:not(.festive) .festive-toggle { opacity: .55; }
+
+/* Мобильные */
+@media (max-width: 760px) {
+  .festive-badge { display: none; }
+  .garland { height: 28px; }
+  .festive .topbar { top: 14px; }
+  .festive .main-area::before { height: 14px; }
+  .festive .sidebar { top: 0; }
+}
+
+/* Уважение к настройке «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+  .garland-bulb,
+  .festive-badge,
+  .festive-badge .tree,
+  .festive .brand::before,
+  .festive .button-primary::after,
+  .festive .product-card::after,
+  .festive .hero-sparkle,
+  .festive .hero-heart,
+  .festive .hero-flower { animation: none !important; }
+  #snowCanvas { display: none; }
+}
