@@ -45,12 +45,12 @@ const PRODUCT_CATEGORY_SHORTLIST = [
 ];
 let activeStoreCategory = '*';
 const DEFAULT_PRODUCTS = [
-  { id: 'nameplate', name: 'Именная табличка', category: 'Фанера', storeCategory: 'Надписи на дощечки под заказ', price: 8500, stock: 4, art: '✿', color: '#fbe5cc', tag: 'Хит мастерской', description: 'Тёплая деталь с именем для дома или мастерской.', image: '', visible: true },
-  { id: 'keychain', name: 'Брелок с гравировкой', category: 'Фанера', storeCategory: 'Брелки', price: 2500, stock: 8, art: '♡', color: '#f9dbe5', tag: 'Маленькая радость', description: 'Небольшой подарок с личной гравировкой.', image: '', visible: true },
-  { id: 'nightlight', name: 'Ночник «Уют»', category: 'Акрил', storeCategory: 'Именные сувениры и подарки', price: 12500, stock: 2, art: '☼', color: '#e5e0ff', tag: 'Тёплый свет', description: 'Мягкий свет и персональный дизайн для уютного вечера.', image: '', visible: true },
-  { id: 'cake-topper', name: 'Свадебный топпер', category: 'Фанера', storeCategory: 'Именные сувениры и подарки', price: 3500, stock: 0, art: '✧', color: '#f9edc9', tag: 'Для особенного дня', description: 'Декор для торта с именами и важной датой.', image: '', visible: true },
-  { id: 'organizer', name: 'Настольный органайзер', category: 'Фанера', storeCategory: 'Органайзеры', price: 6500, stock: 3, art: '▤', color: '#dff1e7', tag: 'Порядок с душой', description: 'Удобное место для мелочей и любимых инструментов.', image: '', visible: true },
-  { id: 'flower-decor', name: 'Декор «Цветы»', category: 'Оргстекло', storeCategory: 'Декор на стену', price: 7200, stock: 0, art: '❀', color: '#f7dff0', tag: 'Добавь красок', description: 'Лёгкое цветочное украшение, созданное специально для тебя.', image: '', visible: true }
+  { id: 'nameplate', name: 'Именная табличка', category: 'Фанера', storeCategory: 'Надписи на дощечки под заказ', price: 8500, art: '✿', color: '#fbe5cc', tag: 'Хит мастерской', description: 'Тёплая деталь с именем для дома или мастерской.', image: '', visible: true },
+  { id: 'keychain', name: 'Брелок с гравировкой', category: 'Фанера', storeCategory: 'Брелки', price: 2500, art: '♡', color: '#f9dbe5', tag: 'Маленькая радость', description: 'Небольшой подарок с личной гравировкой.', image: '', visible: true },
+  { id: 'nightlight', name: 'Ночник «Уют»', category: 'Акрил', storeCategory: 'Именные сувениры и подарки', price: 12500, art: '☼', color: '#e5e0ff', tag: 'Тёплый свет', description: 'Мягкий свет и персональный дизайн для уютного вечера.', image: '', visible: true },
+  { id: 'cake-topper', name: 'Свадебный топпер', category: 'Фанера', storeCategory: 'Именные сувениры и подарки', price: 3500, art: '✧', color: '#f9edc9', tag: 'Для особенного дня', description: 'Декор для торта с именами и важной датой.', image: '', visible: true },
+  { id: 'organizer', name: 'Настольный органайзер', category: 'Фанера', storeCategory: 'Органайзеры', price: 6500, art: '▤', color: '#dff1e7', tag: 'Порядок с душой', description: 'Удобное место для мелочей и любимых инструментов.', image: '', visible: true },
+  { id: 'flower-decor', name: 'Декор «Цветы»', category: 'Оргстекло', storeCategory: 'Декор на стену', price: 7200, art: '❀', color: '#f7dff0', tag: 'Добавь красок', description: 'Лёгкое цветочное украшение, созданное специально для тебя.', image: '', visible: true }
 ];
 const DEFAULT_SITE = {
   heroEyebrow: 'СДЕЛАНО ВРУЧНУЮ · С ЛЮБОВЬЮ',
@@ -59,7 +59,6 @@ const DEFAULT_SITE = {
   heroPromise: '✦ Каждую вещь можно персонализировать',
   catalogTitle: 'Каталог изделий',
   catalogSubtitle: 'Создано на заказ в нашей мастерской',
-  categoryImages: {},
   sections: { hero: true, catalog: true, reviews: true },
   design: { fontFamily: 'Trebuchet MS', bodyFontSize: 14, headingFontSize: 32 }
 };
@@ -276,26 +275,6 @@ const UI_TRANSLATIONS = {
   'Например, фанера 3 мм': ['Мысалы, 3 мм фанера', 'For example, 3 mm plywood'],
   'Доступные категории': ['Қолжетімді санаттар', 'Available categories']
 };
-const CALENDAR_NAMES = {
-  ru: {
-    weekdays: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
-    weekdaysShort: ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'],
-    months: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
-    monthsShort: ['янв.', 'февр.', 'мар.', 'апр.', 'май', 'июн.', 'июл.', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.']
-  },
-  kk: {
-    weekdays: ['жексенбі', 'дүйсенбі', 'сейсенбі', 'сәрсенбі', 'бейсенбі', 'жұма', 'сенбі'],
-    weekdaysShort: ['жк', 'дс', 'сс', 'ср', 'бс', 'жм', 'сб'],
-    months: ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'],
-    monthsShort: ['қаң.', 'ақп.', 'нау.', 'сәу.', 'мам.', 'мау.', 'шіл.', 'там.', 'қыр.', 'қаз.', 'қар.', 'желт.']
-  },
-  en: {
-    weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    weekdaysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-    monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-  }
-};
 const PUBLIC_VIEWS = new Set(['store', 'gallery', 'about']);
 let currentView = 'store';
 let editorTab = 'sections';
@@ -313,7 +292,7 @@ let archive = [];
 let clients = [];
 let stock = [];
 let products = [];
-let siteContent = normalizeSiteContent();
+let siteContent = { ...DEFAULT_SITE, sections: { ...DEFAULT_SITE.sections }, design: { ...DEFAULT_SITE.design } };
 let reviews = [];
 let cart = readArray(KEYS.cart)
   .map(item => ({ id: item.id, quantity: Math.max(1, Math.min(99, Number(item.quantity) || 1)) }));
@@ -324,8 +303,6 @@ const checkoutDialog = document.getElementById('checkoutDialog');
 const checkoutForm = document.getElementById('checkoutForm');
 const productDialog = document.getElementById('productDialog');
 const productForm = document.getElementById('productForm');
-const productDetailDialog = document.getElementById('productDetailDialog');
-const galleryPhotoDialog = document.getElementById('galleryPhotoDialog');
 const reviewDialog = document.getElementById('reviewDialog');
 const reviewForm = document.getElementById('reviewForm');
 const authDialog = document.getElementById('authDialog');
@@ -404,7 +381,9 @@ function applyServerData(data, role) {
   const isSeller = role === 'seller';
   products = (list(data.products) || DEFAULT_PRODUCTS).map(normalizeProduct);
   const site = data.site && typeof data.site === 'object' && !Array.isArray(data.site) ? data.site : {};
-  siteContent = normalizeSiteContent(site);
+  siteContent = { ...DEFAULT_SITE, ...site };
+  siteContent.sections = { ...DEFAULT_SITE.sections, ...(siteContent.sections || {}) };
+  siteContent.design = { ...DEFAULT_SITE.design, ...(siteContent.design || {}) };
   reviews = (list(data.reviews) || []).map(normalizeReview);
   orders = isSeller ? (list(data.orders) || []).map(normalizeOrder) : [];
   archive = isSeller ? (list(data.archive) || []).map(normalizeOrder) : [];
@@ -454,7 +433,9 @@ function mergeLegacyData() {
   }
   const localSite = readLocal('site');
   if (serverNulls.site && localSite && typeof localSite === 'object' && !Array.isArray(localSite)) {
-    siteContent = normalizeSiteContent(localSite);
+    siteContent = { ...DEFAULT_SITE, ...localSite };
+    siteContent.sections = { ...DEFAULT_SITE.sections, ...(siteContent.sections || {}) };
+    siteContent.design = { ...DEFAULT_SITE.design, ...(siteContent.design || {}) };
     changed = true;
   }
   const localReviews = readLocal('reviews');
@@ -762,7 +743,6 @@ function normalizeProduct(product) {
     category: String(product.category || 'Другое').slice(0, 60),
     storeCategory: String(inferProductStoreCategory(product)).slice(0, 80),
     price: Math.max(0, Number(product.price) || 0),
-    stock: Math.max(0, Math.floor(Number(product.stock) || 0)),
     art: String(product.art || '✦').slice(0, 4),
     color: /^#[0-9a-f]{6}$/i.test(product.color) ? product.color : '#e5d2b2',
     tag: String(product.tag || '').slice(0, 60),
@@ -779,25 +759,6 @@ function normalizeReview(review) {
     text: String(review.text || '').slice(0, 500),
     rating: Math.max(1, Math.min(5, Number(review.rating) || 5)),
     visible: review.visible !== false
-  };
-}
-
-function normalizeSiteContent(site = {}) {
-  const source = site && typeof site === 'object' && !Array.isArray(site) ? site : {};
-  const categoryImages = {};
-  const sourceImages = source.categoryImages && typeof source.categoryImages === 'object' && !Array.isArray(source.categoryImages)
-    ? source.categoryImages
-    : {};
-  PRODUCT_CATEGORIES.forEach(category => {
-    const productId = String(sourceImages[category.name] || '');
-    if (productId) categoryImages[category.name] = productId;
-  });
-  return {
-    ...DEFAULT_SITE,
-    ...source,
-    categoryImages,
-    sections: { ...DEFAULT_SITE.sections, ...(source.sections || {}) },
-    design: { ...DEFAULT_SITE.design, ...(source.design || {}) }
   };
 }
 
@@ -849,23 +810,7 @@ function money(value) {
 
 function formatDate(value) {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
-  const names = CALENDAR_NAMES[currentLanguage];
-  return currentLanguage === 'en'
-    ? `${names.monthsShort[date.getMonth()]} ${date.getDate()}`
-    : `${date.getDate()} ${names.monthsShort[date.getMonth()]}`;
-}
-
-function formatCalendarDate(date, { weekday = false, month = 'long', short = false } = {}) {
-  const names = CALENDAR_NAMES[currentLanguage];
-  const weekdayName = short ? names.weekdaysShort[date.getDay()] : names.weekdays[date.getDay()];
-  const monthName = month === 'short' ? names.monthsShort[date.getMonth()] : names.months[date.getMonth()];
-  if (currentLanguage === 'en') {
-    const dateText = `${monthName} ${date.getDate()}`;
-    return weekday ? `${weekdayName}, ${dateText}` : dateText;
-  }
-  const dateText = `${date.getDate()} ${monthName}`;
-  return weekday ? `${weekdayName}, ${dateText}` : dateText;
+  return Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat(getLocale(), { day: 'numeric', month: 'short' }).format(date);
 }
 
 function getLocale() {
@@ -881,47 +826,6 @@ function translateText(value) {
 function productCategoryLabel(category) {
   const entry = PRODUCT_CATEGORIES.find(item => item.name === category);
   return entry ? (currentLanguage === 'kk' ? entry.kk : currentLanguage === 'en' ? entry.en : entry.name) : translateText(category);
-}
-
-function categoryImageFor(categoryName) {
-  const productId = siteContent.categoryImages?.[categoryName] || '';
-  return products.find(product => product.id === productId && product.image)?.image || '';
-}
-
-function dominantImageColor(imageSource) {
-  return new Promise(resolve => {
-    const image = new Image();
-    image.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 48;
-      canvas.height = 48;
-      const context = canvas.getContext('2d', { willReadFrequently: true });
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-      const colors = new Map();
-      for (let index = 0; index < pixels.length; index += 4) {
-        if (pixels[index + 3] < 180) continue;
-        const red = Math.round(pixels[index] / 24) * 24;
-        const green = Math.round(pixels[index + 1] / 24) * 24;
-        const blue = Math.round(pixels[index + 2] / 24) * 24;
-        const key = `${red},${green},${blue}`;
-        colors.set(key, (colors.get(key) || 0) + 1);
-      }
-      const dominant = [...colors.entries()].sort((left, right) => right[1] - left[1])[0]?.[0];
-      resolve(dominant ? `rgb(${dominant})` : '');
-    };
-    image.onerror = () => resolve('');
-    image.src = imageSource;
-  });
-}
-
-async function applyHeroPhotoColor() {
-  const hero = document.querySelector('.shop-hero');
-  if (!hero) return;
-  const photo = products.find(product => product.visible && product.image)?.image;
-  if (!photo) return;
-  const color = await dominantImageColor(photo);
-  if (color) hero.style.setProperty('--hero-photo-color', color);
 }
 
 function inferProductStoreCategory(product) {
@@ -1027,8 +931,7 @@ function render() {
   if (dataLoaded && currentView === 'orders') drawOrders();
   applySiteAppearance();
   localizeInterface();
-  if (dataLoaded && currentView === 'store') applyHeroPhotoColor();
-  document.getElementById('todayLabel').textContent = formatCalendarDate(new Date(), { weekday: true, month: 'long' });
+  document.getElementById('todayLabel').textContent = new Intl.DateTimeFormat(getLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
 }
 
 function renderSellerRequests() {
@@ -1057,9 +960,7 @@ function renderStore() {
     const count = productCountIn(category.name);
     const label = productCategoryLabel(category.name);
     const isActive = activeStoreCategory === category.name;
-    const categoryImage = categoryImageFor(category.name);
-    const backgroundStyle = categoryImage ? ` style="--category-bg-image:url(&quot;${escapeHtml(categoryImage)}&quot;)"` : '';
-    return `<button class="store-category-card${isActive ? ' active' : ''}${categoryImage ? ' has-category-background' : ''}" type="button" data-store-category="${escapeHtml(category.name)}" aria-label="${escapeHtml(label)}" aria-pressed="${isActive}"${backgroundStyle}>
+    return `<button class="store-category-card${isActive ? ' active' : ''}" type="button" data-store-category="${escapeHtml(category.name)}" aria-label="${escapeHtml(label)}" aria-pressed="${isActive}">
       <span class="store-category-icon" aria-hidden="true">${escapeHtml(category.icon)}</span>
       <span class="store-category-name">${escapeHtml(label)}</span>
       <small>${count ? `${count} ${escapeHtml(translateText('В каталоге'))}` : escapeHtml(translateText('Под заказ'))}</small>
@@ -1072,7 +973,7 @@ function renderStore() {
   const cards = visibleProducts.map(product => {
     const searchableText = `${product.name} ${product.description} ${product.storeCategory} ${product.category}`.toLowerCase();
     return `
-    <article class="product-card" data-product-id="${escapeHtml(product.id)}" data-product-name="${escapeHtml(product.name.toLowerCase())}" data-store-category="${escapeHtml(product.storeCategory)}" data-search="${escapeHtml(searchableText)}">
+    <article class="product-card" data-product-name="${escapeHtml(product.name.toLowerCase())}" data-store-category="${escapeHtml(product.storeCategory)}" data-search="${escapeHtml(searchableText)}">
       <div class="product-art" style="--art-color:${escapeHtml(product.color)}">${product.image ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">` : `<span>${escapeHtml(product.art)}</span>`}${product.tag ? `<small>${escapeHtml(product.tag)}</small>` : ''}</div>
       <div class="product-info"><span class="product-category">${escapeHtml(productCategoryLabel(product.storeCategory))}</span><h3>${escapeHtml(product.name)}</h3>${product.description ? `<p class="product-description">${escapeHtml(product.description)}</p>` : ''}<div class="product-buy"><strong>${money(product.price)}</strong><button class="button button-primary button-small" data-action="add-to-cart" data-product-id="${escapeHtml(product.id)}">＋ ${escapeHtml(translateText('В корзину'))}</button></div></div>
     </article>`;
@@ -1126,16 +1027,13 @@ function applyStoreFilters() {
 }
 
 function renderGallery() {
-  const cards = products.filter(product => product.visible && product.image).map(product => `
+  const cards = products.filter(product => product.visible).map(product => `
     <article class="gallery-card">
-      <button class="gallery-photo-button" type="button" data-gallery-photo="${escapeHtml(product.id)}" aria-label="Открыть фото ${escapeHtml(product.name)}">
-        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">
-      </button>
-      <div class="gallery-card-frame"><h2>${escapeHtml(product.name)}</h2><button class="button button-primary" type="button" data-action="order-gallery-product" data-product-id="${escapeHtml(product.id)}">Заказать <span>→</span></button></div>
+      <div class="product-art gallery-art" style="--art-color:${escapeHtml(product.color)}">${product.image ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">` : `<span>${escapeHtml(product.art)}</span>`}<small>${escapeHtml(product.tag)}</small></div>
+      <div class="gallery-card-info"><span class="product-category">${escapeHtml(productCategoryLabel(product.storeCategory))}</span><h2>${escapeHtml(product.name)}</h2><div class="gallery-card-actions"><strong>${money(product.price)}</strong><button class="button button-primary button-small" data-action="add-to-cart" data-product-id="${escapeHtml(product.id)}">＋ ${escapeHtml(translateText('В корзину'))}</button></div></div>
     </article>`).join('');
-  return `<div class="gallery-page">${pageHeading('Галерея работ', 'Готовые изделия и идеи для индивидуального заказа.')}
-    ${cards ? `<section class="gallery-grid">${cards}</section>` : '<div class="panel empty-state"><span>✦</span>Пока нет опубликованных фотографий работ.</div>'}
-    ${renderStoreReviews()}</div>`;
+  return `${pageHeading('Галерея работ', 'Готовые изделия и идеи для индивидуального заказа.')}
+    ${cards ? `<section class="gallery-grid">${cards}</section>` : '<div class="panel empty-state"><span>✦</span>Пока нет опубликованных работ.</div>'}`;
 }
 
 function renderAbout() {
@@ -1174,14 +1072,6 @@ function renderSectionEditor() {
   const publishedLabel = currentLanguage === 'en'
     ? `${publishedCount} published`
     : currentLanguage === 'kk' ? `${publishedCount} жарияланды` : `${publishedCount} опубликовано`;
-  const photoProducts = products.filter(product => product.image);
-  const categoryImageRows = PRODUCT_CATEGORIES.map(category => {
-    const selectedProductId = siteContent.categoryImages[category.name] || '';
-    const options = photoProducts.map(product =>
-      `<option value="${escapeHtml(product.id)}" ${product.id === selectedProductId ? 'selected' : ''}>${escapeHtml(product.name)}</option>`
-    ).join('');
-    return `<div class="category-background-row"><span><strong>${escapeHtml(productCategoryLabel(category.name))}</strong><small>${escapeHtml(category.name)}</small></span><select name="categoryImage:${escapeHtml(category.name)}" ${photoProducts.length ? '' : 'disabled'}><option value="">Без фона</option>${options}</select></div>`;
-  }).join('');
   return `<form class="editor-form" id="siteForm">
     <section class="panel editor-panel"><div class="block-heading"><div><h2>Первый экран</h2><p>Заголовок и приветствие на главной витрины</p></div></div>
       <div class="form-grid">
@@ -1198,9 +1088,6 @@ function renderSectionEditor() {
         <label>Подзаголовок<input name="catalogSubtitle" maxlength="140" value="${escapeHtml(siteContent.catalogSubtitle)}"></label>
       </div>
       <label class="editor-toggle"><input name="catalogVisible" type="checkbox" ${siteContent.sections.catalog ? 'checked' : ''}><span><strong>Показывать каталог и корзину</strong><small>Посетители смогут выбирать и заказывать товары</small></span></label>
-    </section>
-    <section class="panel editor-panel category-background-editor"><div class="block-heading"><div><h2>Фоны категорий</h2><p>Выбери фото товара для фона каждой категории</p></div></div>
-      ${photoProducts.length ? `<div class="category-background-list">${categoryImageRows}</div>` : '<div class="empty-state">Сначала добавь фото товара во вкладке «Товары».</div>'}
     </section>
     <section class="panel editor-panel"><div class="block-heading"><div><h2>Отзывы покупателей</h2><p>Публикуй отзывы после согласия клиентов</p></div><span class="editor-count">${publishedLabel}</span></div>
       <label class="editor-toggle"><input name="reviewsVisible" type="checkbox" ${siteContent.sections.reviews ? 'checked' : ''}><span><strong>Показывать отзывы на витрине</strong><small>Отзывы добавляются во вкладке «Отзывы»</small></span></label>
@@ -1254,7 +1141,6 @@ function openProductEditor(product = null) {
   storeCategorySelect.value = product?.storeCategory || PRODUCT_CATEGORIES[0].name;
   productForm.elements.category.value = product?.category || '';
   productForm.elements.price.value = product?.price ?? '';
-  productForm.elements.stock.value = product?.stock ?? 0;
   productForm.elements.tag.value = product?.tag || '';
   productForm.elements.description.value = product?.description || '';
   productForm.elements.visible.checked = product ? product.visible : true;
@@ -1262,59 +1148,6 @@ function openProductEditor(product = null) {
   preview.hidden = !product?.image;
   preview.src = product?.image || '';
   productDialog.showModal();
-}
-
-function openProductDetail(productId) {
-  const product = products.find(item => item.id === productId);
-  if (!product) return;
-  const image = document.getElementById('productDetailImage');
-  const art = document.getElementById('productDetailArt');
-  const preorder = document.getElementById('productDetailPreorder');
-  document.getElementById('productDetailName').textContent = product.name;
-  document.getElementById('productDetailCategory').textContent = productCategoryLabel(product.storeCategory);
-  document.getElementById('productDetailDescription').textContent = product.description || 'Подробности изделия можно уточнить в чате.';
-  document.getElementById('productDetailMaterial').textContent = product.category;
-  document.getElementById('productDetailPrice').textContent = money(product.price);
-  document.getElementById('productDetailStock').textContent = product.stock > 0 ? `${product.stock} шт.` : 'Нет в наличии';
-  image.classList.remove('fullscreen');
-  image.hidden = !product.image;
-  image.src = product.image || '';
-  image.alt = product.name;
-  art.hidden = Boolean(product.image);
-  art.textContent = product.art;
-  art.style.setProperty('--art-color', product.color);
-  preorder.hidden = product.stock > 0;
-  const chatText = `Здравствуйте! Хочу уточнить заказ: ${product.name}, ${money(product.price)}.`;
-  document.getElementById('productDetailChat').href = `https://wa.me/77081241853?text=${encodeURIComponent(chatText)}`;
-  productDetailDialog.showModal();
-}
-
-function openGalleryPhoto(productId) {
-  const product = products.find(item => item.id === productId && item.image);
-  if (!product) return;
-  const image = document.getElementById('galleryPhotoImage');
-  image.src = product.image;
-  image.alt = product.name;
-  document.getElementById('galleryPhotoTitle').textContent = product.name;
-  galleryPhotoDialog.showModal();
-}
-
-function navigateToStoreProduct(productId) {
-  activeStoreCategory = '*';
-  currentView = 'store';
-  render();
-  requestAnimationFrame(() => {
-    const card = Array.from(document.querySelectorAll('.product-card'))
-      .find(item => item.dataset.productId === productId);
-    if (!card) return;
-    card.classList.add('selected-product');
-    card.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      block: 'center'
-    });
-    card.setAttribute('tabindex', '-1');
-    card.focus({ preventScroll: true });
-  });
 }
 
 function openReviewEditor(review = null) {
@@ -1503,7 +1336,7 @@ function renderReports() {
     date.setDate(now.getDate() - (6 - index));
     const key = date.toDateString();
     const amount = allOrders().filter(order => new Date(order.date).toDateString() === key).reduce((sum, order) => sum + order.price, 0);
-    return { label: formatCalendarDate(date, { weekday: true, short: true }).split(',')[0], amount };
+    return { label: new Intl.DateTimeFormat(getLocale(), { weekday: 'short' }).format(date), amount };
   });
   const maxAmount = Math.max(...days.map(day => day.amount), 1);
   const bars = days.map(day => `<div class="chart-column"><div class="chart-bar" style="height:${Math.max(3, day.amount / maxAmount * 100)}%" title="${money(day.amount)}"></div><span>${escapeHtml(day.label)}</span></div>`).join('');
@@ -1515,23 +1348,11 @@ function renderReports() {
 }
 
 document.addEventListener('click', event => {
-  const sidebar = document.getElementById('sidebar');
-  if (sidebar.classList.contains('open') &&
-      !event.target.closest('#sidebar') &&
-      !event.target.closest('#menuButton')) {
-    sidebar.classList.remove('open');
-  }
   if (event.target.closest('#languageSelect')) return;
   const storeCategoryButton = event.target.closest('[data-store-category][aria-pressed]');
   if (storeCategoryButton) {
     activeStoreCategory = storeCategoryButton.dataset.storeCategory;
     applyStoreFilters();
-    requestAnimationFrame(() => {
-      document.getElementById('storeCatalog')?.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start'
-      });
-    });
     return;
   }
   if (event.target.closest('#accountButton')) {
@@ -1648,27 +1469,6 @@ document.addEventListener('click', event => {
     if (reviewDialog.open) reviewDialog.close();
     return;
   }
-  if (event.target.closest('[data-close-product-detail]')) {
-    productDetailDialog.close();
-    return;
-  }
-  if (event.target.closest('[data-close-gallery-photo]')) {
-    galleryPhotoDialog.close();
-    return;
-  }
-  if (event.target.closest('[data-gallery-photo-image]')) {
-    galleryPhotoDialog.close();
-    return;
-  }
-  const galleryPhoto = event.target.closest('[data-gallery-photo]');
-  if (galleryPhoto) {
-    openGalleryPhoto(galleryPhoto.dataset.galleryPhoto);
-    return;
-  }
-  if (event.target.closest('[data-product-detail-image]')) {
-    event.target.closest('[data-product-detail-image]').classList.toggle('fullscreen');
-    return;
-  }
   if (event.target.closest('#themeButton')) {
     document.body.classList.toggle('dark');
     localStorage.setItem(KEYS.theme, document.body.classList.contains('dark') ? 'dark' : 'light');
@@ -1679,12 +1479,7 @@ document.addEventListener('click', event => {
     return;
   }
   const action = event.target.closest('[data-action]');
-  if (action) {
-    handleAction(action);
-    return;
-  }
-  const productCard = event.target.closest('.product-card[data-product-id]');
-  if (productCard) openProductDetail(productCard.dataset.productId);
+  if (action) handleAction(action);
 });
 
 document.addEventListener('change', event => {
@@ -1780,7 +1575,6 @@ orderForm.addEventListener('submit', async event => {
     product: String(formData.get('product')).trim(),
     category: formData.get('category'),
     price: formData.get('price'),
-    stock: formData.get('stock'),
     status: formData.get('status'),
     paid: formData.has('paid'),
     note: String(formData.get('note') || '').trim(),
@@ -1999,19 +1793,13 @@ document.addEventListener('submit', event => {
   event.preventDefault();
   const formData = new FormData(event.target);
   const previous = siteContent;
-  const categoryImages = {};
-  PRODUCT_CATEGORIES.forEach(category => {
-    const productId = String(formData.get(`categoryImage:${category.name}`) || '');
-    if (productId) categoryImages[category.name] = productId;
-  });
-  siteContent = normalizeSiteContent({
+  siteContent = {
     heroEyebrow: String(formData.get('heroEyebrow') || '').trim(),
     heroTitle: String(formData.get('heroTitle') || '').trim(),
     heroDescription: String(formData.get('heroDescription') || '').trim(),
     heroPromise: String(formData.get('heroPromise') || '').trim(),
     catalogTitle: String(formData.get('catalogTitle') || '').trim(),
     catalogSubtitle: String(formData.get('catalogSubtitle') || '').trim(),
-    categoryImages,
     design: {
       fontFamily: String(formData.get('fontFamily') || DEFAULT_SITE.design.fontFamily),
       bodyFontSize: Math.min(20, Math.max(12, Number(formData.get('bodyFontSize')) || DEFAULT_SITE.design.bodyFontSize)),
@@ -2022,7 +1810,7 @@ document.addEventListener('submit', event => {
       catalog: formData.has('catalogVisible'),
       reviews: formData.has('reviewsVisible')
     }
-  });
+  };
   if (!persist()) {
     siteContent = previous;
     applySiteAppearance();
@@ -2102,9 +1890,6 @@ function handleAction(button) {
     case 'add-to-cart':
       changeCart(button.dataset.productId, 1);
       showToast('Добавили в корзину ✨');
-      break;
-    case 'order-gallery-product':
-      navigateToStoreProduct(button.dataset.productId);
       break;
     case 'cart-plus':
       changeCart(button.dataset.productId, 1);
@@ -2199,7 +1984,7 @@ function handleAction(button) {
         stock = [];
         cart = [];
         products = DEFAULT_PRODUCTS.map(product => ({ ...product }));
-        siteContent = normalizeSiteContent();
+        siteContent = { ...DEFAULT_SITE, sections: { ...DEFAULT_SITE.sections }, design: { ...DEFAULT_SITE.design } };
         reviews = [];
         if (persist()) {
           render();
@@ -2247,7 +2032,9 @@ async function importBackup(file) {
     stock = backup.stock;
     products = Array.isArray(backup.products) ? backup.products.map(normalizeProduct) : DEFAULT_PRODUCTS.map(product => ({ ...product }));
     reviews = Array.isArray(backup.reviews) ? backup.reviews.map(normalizeReview) : [];
-    siteContent = normalizeSiteContent(backup.siteContent);
+    siteContent = backup.siteContent && typeof backup.siteContent === 'object'
+      ? { ...DEFAULT_SITE, ...backup.siteContent, sections: { ...DEFAULT_SITE.sections, ...(backup.siteContent.sections || {}) }, design: { ...DEFAULT_SITE.design, ...(backup.siteContent.design || {}) } }
+      : { ...DEFAULT_SITE, sections: { ...DEFAULT_SITE.sections } };
     cart = Array.isArray(backup.cart) ? backup.cart.filter(item => products.some(product => product.id === item.id))
       .map(item => ({ id: item.id, quantity: Math.max(1, Math.min(99, Number(item.quantity) || 1)) })) : [];
     if (!persist()) return;
@@ -2276,17 +2063,15 @@ window.addEventListener('online', updateConnection);
 window.addEventListener('offline', updateConnection);
 function updateConnection() {
   const label = document.getElementById('connectionLabel');
-  label.textContent = navigator.onLine ? 'Сервер' : 'Офлайн';
-  const indicator = document.querySelector('.server-dot');
-  indicator.classList.toggle('offline', !navigator.onLine);
-  indicator.parentElement.setAttribute('aria-label', navigator.onLine ? 'Сервер подсоединен' : 'Сервер недоступен');
+  label.textContent = navigator.onLine ? 'На связи' : 'Офлайн-режим';
+  document.querySelector('.online-dot').style.background = navigator.onLine ? '#53c495' : '#f0a351';
 }
 updateConnection();
 
 const isInstallableContext = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 const installButton = document.getElementById('installButton');
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-installButton.hidden = isStandalone;
+if (isInstallableContext && !isStandalone) installButton.hidden = false;
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
   deferredInstallPrompt = event;
