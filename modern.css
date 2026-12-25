@@ -4,16 +4,16 @@
   --surface: #ffffff;
   --surface-soft: #f8f2e9;
   --ink: #1f1710;
-  --muted: #7c6a58;
+  --muted: #5c4b39;
   --line: rgba(86, 58, 30, .13);
-  --purple: #b8682f;
-  --purple-dark: #8f4d20;
+  --purple: #9a4f1c;
+  --purple-dark: #7f3d14;
   --purple-soft: #f8e8d5;
   --pink: #c9785a;
   --orange: #e0953f;
   --shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(58,38,18,.07), 0 14px 30px -14px rgba(58,38,18,.28);
   --lift: 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 4px rgba(58,38,18,.08), 0 26px 44px -18px rgba(58,38,18,.42);
-  --btn-grad: linear-gradient(180deg, #e3994e 0%, #b8682f 56%, #98521f 100%);
+  --btn-grad: linear-gradient(180deg, #a85a24 0%, #94491a 56%, #7f3d14 100%);
   --btn-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.2), 0 1px 1px rgba(90,45,10,.3), 0 10px 20px -8px rgba(184,104,47,.7);
   --glass: color-mix(in srgb, var(--surface) 74%, transparent);
   --font: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
@@ -23,7 +23,7 @@ body.dark {
   --surface: #241c15;
   --surface-soft: #2d231a;
   --ink: #f7ecdc;
-  --muted: #bba68b;
+  --muted: #cdb899;
   --line: rgba(255, 232, 200, .13);
   --purple: #e0953f;
   --purple-dark: #f2b568;
@@ -368,3 +368,199 @@ body.dark .order-dialog { border-color: rgba(255,232,200,.12); box-shadow: inset
   .order-dialog[open] { animation: none; }
   .product-card, .stat-card, .nav-link, .button, .icon-button, .store-category-card { transition: none; }
 }
+
+/* ===== Читаемость: цвета бокового меню (раньше меню было тёмным со светлым текстом) ===== */
+.sidebar .brand-copy strong, .sidebar .profile strong { color: var(--ink); }
+.sidebar .brand-copy strong span { color: var(--purple); }
+.sidebar .brand-copy small, .sidebar .workspace-label { color: var(--muted); opacity: 1; }
+.sidebar .nav-link { color: color-mix(in srgb, var(--ink) 86%, transparent); }
+.sidebar .nav-link:hover { background: var(--surface-soft); color: var(--ink); }
+.sidebar .nav-link.active, body.dark .sidebar .nav-link.active {
+  background: var(--btn-grad);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.18), 0 12px 22px -10px rgba(184,104,47,.8);
+  text-shadow: 0 1px 0 rgba(0,0,0,.2);
+}
+.sidebar .nav-count { background: var(--purple-soft); color: var(--purple-dark); font-weight: 700; }
+.sidebar .profile small { color: var(--muted); }
+.sidebar .profile { border-top-color: var(--line); }
+.sidebar .profile-more { color: var(--muted); }
+.brand-mark { border: 1px solid var(--line); background: #2a1c12; }
+.avatar { color: #fff; border: 0; }
+.sidebar .install-cta, .sidebar .install-cta strong, .sidebar .install-cta small { color: #fff; }
+
+/* Поиск: место под иконку и подчёркивание ссылок-кнопок */
+.store-search input, .search-box input { padding-left: 42px; }
+a.button { text-decoration: none; }
+
+/* ===== Читаемость: цвета ===== */
+.footer { color: var(--muted); }
+.breadcrumb b { color: var(--muted); }
+.eyebrow, .store-section-heading .eyebrow, .store-heading .eyebrow { color: var(--purple-dark); }
+.product-category { color: var(--purple-dark); }
+.text-button, .action-button { color: var(--purple-dark); font-weight: 700; }
+.editor-tab { color: var(--muted); }
+.editor-tab.active { color: var(--purple-dark); }
+.review-stars { color: #a8660f; }
+.status { background: #efe3d0; color: #5e3a1a; }
+.status.work { background: #f9e6c8; color: #7a4710; }
+.status.ready, .status.paid { background: #dcefe3; color: #1d5d3f; }
+.store-category-card small, .store-category-name { color: var(--ink); }
+.store-category-card small { color: var(--muted); }
+.button:disabled, .button[disabled], .button-primary:disabled {
+  opacity: 1;
+  filter: none;
+  background: var(--surface-soft);
+  color: var(--muted);
+  text-shadow: none;
+  border: 1px dashed var(--line);
+  box-shadow: none;
+}
+body.dark .status { background: #3a2c1e; color: #f0dcc0; }
+body.dark .status.work { background: #4a3418; color: #ffd9a0; }
+body.dark .status.ready, body.dark .status.paid { background: #1f3a2b; color: #b9ecd0; }
+
+/* ===== Читаемость: минимальные размеры шрифтов (авто) ===== */
+.brand-copy small,.workspace-label,.eyebrow{font-size:11px}
+.workspace-label{font-size:11px}
+.nav-count{font-size:12px}
+.offline-card strong{font-size:12px}
+.offline-card small,.profile small{font-size:12px}
+.profile strong{font-size:12px}
+.today-label{font-size:12px}
+.language-picker select{font-size:12px}
+.button-small{font-size:12px}
+.footer{font-size:12px}
+.section-heading p{font-size:12px}
+.text-button{font-size:12px}
+.stat-top{font-size:12px}
+.stat-foot{font-size:12px}
+.block-heading p{font-size:12px}
+.customer-cell strong,.order-product{font-size:12px}
+.customer-cell small,.order-product small{font-size:11px}
+.order-price{font-size:12px}
+.status{font-size:11px}
+.shop-promise{font-size:12px}
+.product-art small{font-size:11px}
+.product-category{font-size:11px}
+.cart-empty strong{font-size:12px}
+.cart-empty small{font-size:11px}
+.cart-item-main>strong{font-size:12px}
+.cart-item-main>small{font-size:11px}
+.cart-item-total{font-size:12px}
+.quantity-control{font-size:12px}
+.cart-total{font-size:12px}
+.checkout-button{font-size:12px}
+.cart-footer>small{font-size:11px}
+.checkout-summary>div{font-size:12px}
+.checkout-note{font-size:12px}
+.quick-item-label{font-size:12px}
+.quick-stock{font-size:12px}
+.search-box input,.toolbar select,.field-control{font-size:12px}
+.data-table th{font-size:11px}
+.data-table td{font-size:12px}
+.data-table td strong{font-size:12px}
+.data-table td small{font-size:11px}
+.action-button{font-size:12px}
+.client-top small{font-size:12px}
+.client-meta{font-size:12px}
+.stock-form label,.dialog-form label{font-size:12px}
+.stock-row-info strong{font-size:12px}
+.stock-row-info small{font-size:11px}
+.stock-number{font-size:12px}
+.report-card span{font-size:12px}
+.chart-column span{font-size:11px}
+.dialog-form input:not([type=checkbox]),.dialog-form select,.dialog-form textarea{font-size:12px}
+.editor-tab{font-size:12px}
+.editor-form label:not(.editor-toggle){font-size:12px}
+.editor-form input:not([type=checkbox]),.editor-form textarea{font-size:12px}
+.font-setting-grid output{font-size:12px}
+.editor-toggle strong{font-size:12px}
+.editor-toggle small{font-size:11px}
+.editor-savebar{font-size:12px}
+.editor-count{font-size:11px}
+.editor-item-copy>strong{font-size:12px}
+.editor-item-copy>small{font-size:11px}
+.editor-item-copy>p{font-size:12px}
+.editor-visibility{font-size:11px}
+.product-description{font-size:11px}
+.store-review p{font-size:12px}
+.store-review strong{font-size:12px}
+.seller-request>div small{font-size:12px}
+.seller-request label{font-size:12px}
+.auth-help{font-size:12px}
+.auth-footer{font-size:11px}
+.whatsapp-nav{font-size:12px}
+.shop-hero .shop-promise{font-size:12px}
+.shop-hero-stamp small{font-size:12px}
+.store-category-name{font-size:12px}
+.store-category-card small{font-size:11px}
+.store-all-button{font-size:12px}
+.store-more-categories summary{font-size:12px}
+.store-heading p{font-size:12px}
+.store-search input{font-size:12px}
+.product-category{font-size:11px}
+.product-description{font-size:12px}
+@media (max-width:720px){
+.breadcrumb{font-size:12px}
+.today-label{font-size:12px}
+.top-add{font-size:12px}
+.welcome p{font-size:12px}
+.shop-hero p{font-size:12px}
+.sidebar .workspace-label{font-size:11px}
+.language-picker select{font-size:12px}
+.mobile-bottom-item{font-size:11px}
+.mobile-cart-count{font-size:11px}
+.shop-hero-actions .button{font-size:12px}
+.store-category-name{font-size:12px}
+.store-category-card small{font-size:11px}
+.product-info h3{font-size:12px}
+}
+@media (max-width:390px){
+.stat-top{font-size:12px}
+.product-buy .button{font-size:11px}
+.store-all-button{font-size:11px}
+.product-buy .button{font-size:11px}
+}
+.mini-avatar { color: #5e3a1a; }
+.install-cta small { font-size: 12px; }
+.order-dialog { background: color-mix(in srgb, var(--surface) 98%, transparent); }
+.auth-footer { font-size: 12px; color: var(--muted); }
+.auth-help { font-size: 12.5px; }
+
+/* Мобильная шапка: высота по содержимому (не перекрывать правило адаптива) */
+@media (max-width: 720px) {
+  .topbar { height: auto; min-height: 62px; }
+  .festive .topbar { top: 14px; }
+}
+
+/* Баннер кабинета и подписи на тёмных блоках */
+.welcome {
+  border-radius: 28px;
+  background:
+    radial-gradient(520px 260px at 92% -10%, rgba(240,170,80,.42), transparent 62%),
+    linear-gradient(135deg, #2b1b10 0%, #43271a 58%, #573420 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 34px 60px -28px rgba(43,27,16,.8);
+}
+.welcome .eyebrow, .shop-hero .eyebrow { color: #ffe6b0; }
+.welcome p, .shop-hero p, .welcome h1, .shop-hero h1 { color: #fff6e8; }
+.status, button.status, span.status { background: #f4e9d8; color: #4a2a10; }
+.status.work { background: #fbe9c9; color: #6b3d08; }
+.status.ready, .status.paid { background: #dff1e6; color: #17513a; }
+.mini-avatar { background: #f1e5d2; color: #4a2c12; }
+.auth-footer { padding-top: 12px; }
+
+/* Читаемость: последние уточнения */
+body .status { background: #efe3d0; color: #5e3a1a; }
+body .status.work { background: #f9e6c8; color: #7a4710; }
+body .status.ready, body .status.paid { background: #dcefe3; color: #1d5d3f; }
+body.dark .status { background: #3a2c1e; color: #f0dcc0; }
+body.dark .status.work { background: #4a3418; color: #ffd9a0; }
+body.dark .status.ready, body.dark .status.paid { background: #1f3a2b; color: #b9ecd0; }
+.auth-footer span, .auth-help { color: var(--ink); }
+label { color: color-mix(in srgb, var(--ink) 82%, transparent); }
+.mini-avatar { background: #f1e4cf; color: #4a2c12; }
+body.dark .mini-avatar { background: #3d2c1b; color: #f2d9b3; }
+main small, .panel small { color: var(--muted); }
+.stock-warning { color: #8a4a0f; }
+body.dark .stock-warning { color: #ffc98a; }
