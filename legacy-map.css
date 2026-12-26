@@ -1,0 +1,113 @@
+/* Автоматическая перекраска старых «деревянных» цветов в переменные новой темы */
+.nav-link{color:var(--muted)}
+.nav-count{background:var(--surface)}
+.art-circle{border:1px solid var(--line)}
+.art-card{border:1px solid var(--line)}
+.stat-icon.peach{color:var(--accent)}
+.status.work{color:var(--accent)}
+.shop-hero h1{color:var(--ink)}
+.shop-hero p{color:var(--muted)}
+.shop-hero-art::before{border:1px solid var(--line)}
+.hero-flower{border:1px solid var(--line)}
+.hero-sparkle{color:var(--muted)}
+.product-art::before,.product-art::after{border:1px solid var(--line)}
+.product-art span{border:1px solid var(--line)}
+.product-art small{color:var(--muted)}
+.stock-row .mini-avatar{color:var(--accent)}
+.stock-warning{color:var(--accent)}
+.dark .offline-card,.dark .data-table th{background:var(--page)}
+.dark .nav-count{background:var(--page)}
+.dark .progress-track{background:var(--surface)}
+.dark .status{background:var(--surface)}
+.dark .status.work{background:var(--surface)}
+.dark .status.ready,.dark .status.paid{background:var(--surface)}
+.dark .action-button{background:var(--page)}
+.brand-mark{border:1px solid var(--line)}
+.brand-copy small,.workspace-label{color:var(--accent)}
+.sidebar .nav-count{color:var(--accent)}
+.sidebar .offline-card{border:1px solid var(--line)}
+.sidebar .offline-card small,.sidebar .profile small{color:var(--accent)}
+.avatar{border:1px solid var(--line);color:var(--ink)}
+.breadcrumb b{color:var(--muted)}
+.button-quiet{color:var(--accent)}
+.icon-button{border-color:var(--line)}
+.footer{color:var(--muted)}
+.art-circle{border-color:var(--line)}
+.art-card{border:2px solid var(--line);color:var(--accent)}
+.stat-card,.panel,.client-card,.report-card,.cart-panel,.table-wrap,.product-card{border-color:var(--line)}
+.stat-icon.lilac{color:var(--accent)}
+.stat-icon.peach{background:var(--surface-soft);color:var(--accent)}
+.stat-icon.rose{color:var(--accent)}
+.mini-avatar{color:var(--accent)}
+.status{color:var(--accent)}
+.status.work{background:var(--surface-soft);color:var(--accent)}
+.stat-value,.report-card strong,.order-price,.cart-total strong{color:var(--ink)}
+.order-row,.data-table td,.cart-item{border-color:var(--line)}
+.data-table th{background:var(--surface-soft)}
+.search-box input,.toolbar select,.field-control,.stock-form input,.dialog-form input:not([type=checkbox]),.dialog-form select,.dialog-form textarea{border-color:var(--line)}
+.action-button{background:var(--surface-soft)}
+.action-button.danger,.cart-remove{color:var(--muted)}
+.stock-row .mini-avatar{background:var(--surface-soft);color:var(--accent)}
+.stock-warning{color:var(--accent)}
+.chart{border-color:var(--line)}
+.shop-hero .eyebrow{color:var(--accent)}
+.shop-hero h1{color:var(--ink)}
+.shop-hero h1 em{color:var(--accent)}
+.shop-hero p{color:var(--ink)}
+.shop-promise{color:var(--accent)}
+.shop-hero-art::before{border-color:var(--line)}
+.hero-flower{border:2px solid var(--line);color:var(--accent)}
+.hero-sparkle{color:var(--accent)}
+.hero-heart{color:var(--accent)}
+.product-art::before,.product-art::after{border-color:var(--line)}
+.product-art span{border-color:var(--line);color:var(--accent)}
+.product-art small{background:var(--surface-soft);color:var(--accent)}
+.cart-bag{color:var(--accent)}
+.cart-empty span{color:var(--accent)}
+.quantity-control{border-color:var(--line);background:var(--surface-soft)}
+.quantity-control button{color:var(--accent)}
+.checkout-summary{background:var(--surface-soft)}
+.checkout-summary .checkout-total{border-color:var(--line)}
+.dark .sidebar{background-color:var(--page)}
+.dark .offline-card,.dark .data-table th{background:var(--page)}
+.dark .nav-count{background:var(--surface);color:var(--ink)}
+.dark .sidebar .nav-link.active{color:var(--ink)}
+.dark .action-button,.dark .quantity-control{background:var(--surface)}
+.dark .search-box input,.dark .toolbar select,.dark .field-control,.dark .stock-form input,.dark .dialog-form input:not([type=checkbox]),.dark .dialog-form select,.dark .dialog-form textarea,.dark .editor-form input:not([type=checkbox]),.dark .editor-form textarea{background:var(--page)}
+.dark .checkout-summary{background:var(--page)}
+.dark .shop-hero{border-color:var(--line)}
+.dark .font-setting-grid select{background:var(--page)}
+.editor-item-media,.review-avatar{color:var(--accent)}
+.review-stars{color:var(--accent)}
+.dark .editor-toggle{background:var(--page)}
+.dark .editor-visibility.visible{background:var(--surface);color:var(--ink)}
+.dark .editor-item-media,.dark .review-avatar{border-color:var(--line);color:var(--ink)}
+.dark .review-stars{color:var(--accent)}
+.brand-mark{background:var(--surface-soft)}
+.dark .mobile-bottom-nav{border-color:var(--line);background:var(--page)}
+.dark .mobile-bottom-item{color:var(--ink)}
+.dark .mobile-bottom-item.active{background:var(--surface);color:var(--ink)}
+.button-light{border:1px solid var(--line)}
+.shop-hero-stamp{border:1px solid var(--line)}
+.store-section-heading .eyebrow,.store-heading .eyebrow{color:var(--accent)}
+.store-category-card.active{background:var(--surface-soft)}
+.store-category-icon{border:1px solid var(--line);background:var(--surface-soft);color:var(--accent)}
+.store-all-button.active{background:var(--surface-soft);color:var(--accent)}
+.store-all-button span{color:var(--accent)}
+.store-more-categories summary span{color:var(--accent)}
+.store-search input{border-color:var(--line)}
+.product-card{border-color:var(--line)}
+.product-art::before,.product-art::after{border-color:var(--line)}
+.product-art span{border:1px solid var(--line);color:var(--accent)}
+.product-art small{color:var(--accent)}
+.product-category{color:var(--accent)}
+.product-buy>strong{color:var(--accent)}
+.cart-panel{border-color:var(--line)}
+.dark .store-category-card.active,.dark .store-all-button.active{background:var(--surface);color:var(--ink)}
+.dark .store-category-icon{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.dark .product-buy>strong{color:var(--ink)}
+@media (max-width:720px){
+.mobile-bottom-nav{background:var(--surface-soft)}
+.mobile-bottom-item{color:var(--ink)}
+.mobile-bottom-item.active{color:var(--accent)}
+}

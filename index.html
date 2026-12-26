@@ -15,7 +15,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css?v=22">
-  <link rel="stylesheet" href="modern.css?v=1">
+  <link rel="stylesheet" href="legacy-map.css?v=1">
+  <link rel="stylesheet" href="design.css?v=3">
   <link rel="stylesheet" href="festive.css?v=2">
 </head>
 <body>
@@ -31,7 +32,7 @@
         <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Обзор</button>
         <button class="nav-link" data-view="orders"><span class="nav-icon">▤</span>Заказы<span class="nav-count" id="navOrderCount">0</span></button>
         <button class="nav-link" data-view="clients"><span class="nav-icon">♙</span>Клиенты</button>
-        <button class="nav-link whatsapp-nav" data-view="whatsapp"><span class="nav-icon">◉</span>Связаться с покупателем по WhatsApp</button>
+        <button class="nav-link whatsapp-nav" data-view="whatsapp" title="Связаться с покупателем по WhatsApp"><span class="nav-icon">◉</span>Связаться с покупателем по WhatsApp</button>
         <button class="nav-link" data-view="inventory"><span class="nav-icon">▦</span>Материалы</button>
         <button class="nav-link" data-view="editor"><span class="nav-icon">✎</span>Редактор сайта</button>
         <button class="nav-link" data-view="requests"><span class="nav-icon">⌑</span>Заявки</button>
@@ -42,8 +43,8 @@
           <span class="install-cta-icon" aria-hidden="true">⬇</span>
           <span><strong>Установить приложение</strong><small>Смартфон · планшет · ПК</small></span>
         </button>
-        <button class="nav-link" data-view="about"><span class="nav-icon">ⓘ</span>О приложении</button>
-        <button class="nav-link" id="themeButton"><span class="nav-icon">◐</span>Сменить тему</button>
+        <button class="nav-link" data-view="about" title="О приложении" aria-label="О приложении"><span class="nav-icon">ⓘ</span>О приложении</button>
+        <button class="nav-link" id="themeButton" title="Сменить тему" aria-label="Сменить тему"><span class="nav-icon">◐</span>Сменить тему</button>
         <div class="profile"><div class="avatar">W</div><span><strong>WOODLASERCUT</strong><small>Владелец мастерской</small></span><span class="profile-more">···</span></div>
       </div>
     </aside>
